@@ -1,0 +1,1439 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="José Pinhal — arquitetura residencial e de interiores em Uberlândia/MG, com atendimento online em todo o Brasil. Projetos do estudo preliminar ao executivo detalhado." />
+<link rel="icon" href="assets/4e2ca37ba103.webp" />
+<title>José Pinhal — Arquitetura | Uberlândia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+</style>
+<style>
+:root{
+  --bg:#ffffff; --bg2:#faf9f7; --card:#ffffff; --ink:#1a1714; --muted:#6f6a63;
+  --line:#e8e3da; --accent:#6d0f24; --accent-dark:#520a1b; --radius:18px;
+  --shadow:0 18px 45px rgba(26,20,16,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Jost",system-ui,sans-serif;font-weight:400;font-size:1.03rem;letter-spacing:.01em;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+/* tipografia do cartão: sem-serifa fina e geométrica, caixa alta com espaçamento largo */
+h1,h2,h3,.serif{font-family:"Jost",system-ui,sans-serif;font-weight:300;text-transform:uppercase;line-height:1.22;margin:0}
+h2{font-size:clamp(1.85rem,4.2vw,2.85rem);letter-spacing:.07em}
+h3{font-size:1.22rem;font-weight:400;letter-spacing:.09em}
+p{margin:0}
+.eyebrow{font-size:.74rem;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:var(--accent)}
+.lead{color:var(--muted);font-size:1.08rem;max-width:62ch}
+section{padding:clamp(64px,9vw,110px) 0;border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:14px;margin-bottom:42px;max-width:760px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-height:44px}
+/* logo JP pontilhada, sem fundo: só o símbolo transparente nas 5 tonalidades,
+   crossfade sincronizado (a cor que sai fica embaixo até a nova entrar por cima) */
+.logo-plaque{display:block;flex:none}
+.logo-cycle{position:relative;display:block;aspect-ratio:330/308}
+.logo-cycle img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease}
+.logo-cycle img.on{opacity:1;z-index:2}
+.logo-cycle img.under{opacity:1;z-index:1}
+header .brand .logo-cycle{width:46px}
+.brand b{display:block;font-weight:400;font-size:1.04rem;letter-spacing:.24em;text-transform:uppercase;line-height:1.25}
+.brand span{display:block;font-size:.63rem;font-weight:500;letter-spacing:.44em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.menu{display:flex;gap:4px;align-items:center}
+.menu a{text-decoration:none;font-weight:500;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;padding:10px 13px;border-radius:999px}
+.menu a:hover{background:var(--bg2);color:var(--accent)}
+.menu a.cta{background:var(--accent);color:#fff;padding:11px 20px}
+.menu a.cta:hover{background:var(--accent-dark);color:#fff}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:12px;width:44px;height:44px;cursor:pointer;color:var(--ink);font-size:1.2rem}
+
+/* hero */
+.hero{padding:clamp(36px,6vw,72px) 0 clamp(56px,8vw,92px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.25rem,5.4vw,3.9rem);letter-spacing:.05em;margin:16px 0 20px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:1.14rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 26px;border-radius:999px;font-weight:500;font-size:.85rem;letter-spacing:.17em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font-family:inherit;transition:transform .18s ease,background .18s ease,color .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-solid:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.hero-meta div b{display:block;font-weight:300;font-size:1.55rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.15}
+.hero-meta div span{font-size:.84rem;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.hero-media{position:relative}
+.hero-media img{width:100%;height:min(640px,78vh);object-fit:cover;object-position:50% 28%;border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow)}
+
+/* posts independentes: 5 projetos, um apos o outro, cada um sua secao */
+.posts-intro{padding-bottom:0;border-top:1px solid var(--line)}
+.post{padding:clamp(48px,7vw,84px) 0}
+.post-head{display:flex;align-items:flex-start;gap:clamp(18px,4vw,36px);margin-bottom:18px}
+.post-num{font-weight:300;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1;color:var(--accent);letter-spacing:.04em;flex:none}
+.post-head h2{margin-top:8px}
+.post-desc{color:var(--muted);font-size:1.08rem;max-width:68ch;margin-bottom:30px}
+.post-long{display:grid;gap:14px;max-width:68ch;margin-top:32px;color:var(--muted);font-size:1.05rem}
+.post-long .obs{color:var(--ink);font-weight:500}
+.post-empty{border:1px dashed #ddd3c2;background:var(--bg2);border-radius:calc(var(--radius) + 6px);display:grid;place-content:center;justify-items:center;gap:10px;padding:clamp(44px,8vw,76px) 24px;text-align:center}
+.post-empty img{width:72px;height:auto;opacity:.15}
+.post-empty b{font-weight:500;font-size:.92rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.post-empty span{color:var(--muted);font-size:.95rem;max-width:44ch}
+.gallery{display:grid;gap:14px}
+.g-stage{position:relative;height:min(74vh,660px);background:var(--bg2);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);overflow:hidden}
+.g-stage img{width:100%;height:100%;object-fit:contain}
+.g-stage video{width:100%;height:100%;object-fit:contain;background:#171310}
+.g-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(26,20,16,.08);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);color:var(--ink);font-size:1.05rem;cursor:pointer;display:grid;place-items:center}
+.g-arrow:hover{color:var(--accent)}
+.g-arrow.prev{left:14px}.g-arrow.next{right:14px}
+.g-count{position:absolute;top:16px;right:16px;z-index:3;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);font-size:.78rem;font-weight:500;letter-spacing:.18em;padding:6px 13px;border-radius:999px}
+.g-bar{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
+.g-caption{font-size:1.06rem;max-width:72ch}
+.g-counter{flex:none;font-size:.8rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.g-progress{height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+.g-progress i{display:block;height:100%;background:var(--accent);transition:width .3s ease}
+.g-thumbs-toggle{justify-self:start;background:none;border:0;padding:10px 2px;min-height:44px;font:inherit;font-weight:500;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);cursor:pointer}
+.g-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
+.g-thumbs button{padding:0;border:0;background:none;cursor:pointer;border-radius:10px;overflow:hidden;min-height:0}
+.g-thumbs img{width:100%;aspect-ratio:1;object-fit:cover}
+.g-thumbs button[aria-current="true"]{outline:2px solid var(--accent);outline-offset:2px}
+.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+/* próximos quadros, ainda sem material: nome, data e "em breve", na mesma
+   identidade dos quadros preenchidos (símbolo JP sobre o bege no lugar da capa) */
+.box-soon{display:grid;grid-template-rows:auto 1fr;border:1px dashed #ddd3c2;background:#fff;border-radius:var(--radius);overflow:hidden}
+.box-soon-media{aspect-ratio:4/3;background:#EAE0D6;display:grid;place-items:center}
+.box-soon-media img{width:64px;height:auto;opacity:.22}
+/* quadros menores preenchidos: capa + nome, clique abre a galeria */
+.box-card{display:grid;grid-template-rows:auto 1fr;padding:0;border:1px solid var(--line);background:#fff;border-radius:var(--radius);overflow:hidden;text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+.box-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.box-card-body{display:grid;gap:5px;align-content:start;padding:18px 20px 20px}
+.box-card-body .eyebrow{font-size:.64rem;letter-spacing:.28em}
+.box-card-body h3{font-size:1.08rem}
+.box-card-meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px;font-size:.8rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.box-card-meta b{font-weight:500;color:var(--accent)}
+.box-card:hover{border-color:var(--accent)}
+.box-card:hover .box-card-meta b{text-decoration:underline;text-underline-offset:3px}
+.box-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* galeria do quadro menor, em janela sobre a grade */
+.mini-overlay{position:fixed;inset:0;z-index:80;background:rgba(26,20,16,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.mini-panel{background:#fff;border-radius:calc(var(--radius) + 6px);width:min(920px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;padding:clamp(22px,4vw,40px);padding-bottom:calc(clamp(22px,4vw,40px) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:var(--shadow)}
+.mini-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.mini-head h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-top:8px}
+.mini-close{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1rem;cursor:pointer;display:grid;place-items:center}
+.mini-close:hover{color:var(--accent);border-color:var(--accent)}
+.mini-desc{color:var(--muted);font-size:1.04rem;max-width:68ch;margin:16px 0 26px}
+.mini-panel .g-stage{height:min(60vh,560px)}
+@media (max-width:760px){
+  .mini-overlay{padding:0;place-items:stretch}
+  .mini-panel{width:100%;max-height:100dvh;border-radius:0}
+  .mini-panel .g-stage{height:52vh;min-height:300px}
+}
+/* encerramento: carrossel do manifesto (vinho e creme da identidade) */
+#manifesto{background:#4F111C;color:#EAE0D6;border-top:0;scroll-margin-top:72px}
+.mf-grid{display:grid;grid-template-columns:1fr;justify-items:center}
+.mf-media{justify-self:center;width:min(440px,100%);margin:0}
+.mf-viewport{position:relative;overflow:hidden;border-radius:calc(var(--radius) + 6px);border:1px solid rgba(234,224,214,.28);box-shadow:0 24px 55px rgba(0,0,0,.35);background:#4F111C;touch-action:pan-y;cursor:grab}
+.mf-viewport:active{cursor:grabbing}
+.mf-viewport:focus-visible{outline:2px solid #EAE0D6;outline-offset:3px}
+.mf-track{display:flex;width:100%;transition:transform .45s ease}
+.mf-track img{flex:0 0 100%;min-width:0;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.mf-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(79,17,28,.12);background:rgba(234,224,214,.94);color:#4F111C;font-size:1.05rem;cursor:pointer;display:grid;place-items:center}
+.mf-arrow:hover{background:#fff}
+.mf-arrow.prev{left:14px}.mf-arrow.next{right:14px}
+.mf-count{position:absolute;top:16px;right:16px;z-index:3;background:rgba(79,17,28,.72);color:#EAE0D6;font-size:.78rem;font-weight:500;letter-spacing:.18em;padding:6px 13px;border-radius:999px}
+.mf-bar{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-top:16px}
+.mf-caption{font-size:1.02rem;letter-spacing:.04em;color:#EAE0D6}
+.mf-counter{flex:none;font-size:.8rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(234,224,214,.65)}
+.mf-dots{display:flex;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.mf-dots button{min-height:28px;width:20px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.mf-dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(234,224,214,.35);transition:background .2s ease,transform .2s ease}
+.mf-dots button:hover::before{background:rgba(234,224,214,.7)}
+.mf-dots button[aria-current="true"]::before{background:#EAE0D6;transform:scale(1.35)}
+.mf-hint{margin-top:4px;text-align:center;color:rgba(234,224,214,.55);font-size:.78rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+
+/* detail */
+.detail-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,64px);align-items:center}
+.detail-media{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.detail-media img{width:100%;height:100%;min-height:230px;object-fit:cover;border-radius:var(--radius)}
+.detail-media figure{margin:0;display:grid;gap:8px;align-content:start}
+.detail-media figure:first-child{grid-column:1/-1}
+.detail-media figure:first-child img{aspect-ratio:16/10;min-height:0}
+.detail-media figcaption{color:var(--muted);font-size:.78rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.checks{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0}
+.checks li{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.checks li:last-child{border-bottom:1px solid var(--line)}
+.checks .n{font-weight:300;color:var(--accent);font-size:1.05rem;letter-spacing:.1em;flex:none;width:38px}
+.checks b{display:block;font-weight:500;letter-spacing:.05em;text-transform:uppercase;font-size:.95rem}
+.checks span{color:var(--muted);font-size:.96rem}
+
+/* services + process (fundo branco, como o restante do site) */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.service{background:#fff;padding:32px 30px;display:grid;gap:10px;align-content:start}
+.service .num{font-weight:300;color:var(--accent);font-size:1rem;letter-spacing:.24em}
+.service p{color:var(--muted);font-size:.98rem}
+.service ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:.95rem;display:grid;gap:4px}
+.note{margin-top:22px;color:var(--muted);font-size:.95rem;max-width:78ch}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:56px}
+.step{border-top:2px solid var(--line);padding-top:18px}
+.step b{font-weight:300;font-size:2.1rem;color:var(--accent);display:block;line-height:1}
+.step h3{font-size:1.05rem;margin:12px 0 7px}
+.step p{color:var(--muted);font-size:.94rem}
+section[id]{scroll-margin-top:84px}
+
+/* atendimento online: 4 passos, na mesma linguagem do processo */
+.online-steps{grid-template-columns:repeat(4,1fr);margin-top:0}
+.online-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
+.online-note{margin-top:16px;color:var(--muted);font-size:.95rem}
+
+/* about */
+.about-grid{max-width:820px}
+.pro-data{border-top:1px solid var(--line);padding-top:18px;margin-top:6px;color:var(--ink)!important;font-weight:500;letter-spacing:.03em}
+.about-copy{display:grid;gap:18px}
+.about-copy p{color:var(--muted);font-size:1.06rem;max-width:62ch}
+.about-copy p strong{color:var(--ink);font-weight:500}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.fact{border:1px solid var(--line);border-radius:999px;padding:9px 17px;font-weight:500;font-size:.85rem;letter-spacing:.06em;background:#fff}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:start}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:grid;gap:6px}
+.contact-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.contact-row:last-of-type{border-bottom:0}
+.contact-row span{font-size:.76rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.contact-row b{font-size:1.05rem;font-weight:500;letter-spacing:.05em;text-align:right}
+.contact-row b a{text-decoration:none}
+.contact-row b a:hover{color:var(--accent)}
+.contact-row b.pending{color:var(--muted);font-weight:400;font-size:.96rem}
+form{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+form h3{margin-bottom:2px}
+form p{color:var(--muted);font-size:.95rem}
+label{display:grid;gap:6px;font-weight:500;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+input,select,textarea{font:inherit;font-weight:400;font-size:1rem;letter-spacing:.01em;text-transform:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px}
+.feedback{font-size:.93rem;font-weight:500;color:var(--accent);min-height:1.4em}
+
+/* rodapé: a fachada da Casa Balance sem corte nas laterais, mas com o
+   asfalto da parte de baixo reduzido a uma faixa fina (o corte é só embaixo:
+   a imagem é mostrada até a linha 595 de 798); o símbolo JP e o letreiro,
+   mudando de cor juntos, ficam embaixo da imagem, sobre o bege do site,
+   na mesma faixa bege fixa dos dados */
+footer{color:var(--ink)}
+.foot-media{background:#191210}
+.foot-img{width:100%;height:auto;aspect-ratio:1179/595;object-fit:cover;object-position:center top}
+.foot-brand{width:fit-content;margin-bottom:20px;color:#6d0f24;transition:color .9s ease}
+.foot-brand span{color:inherit}
+.foot-brand>span:last-child span{opacity:.85}
+.foot-brand .logo-cycle{width:58px}
+.foot-band{background:#EAE0D6;padding:28px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 22px}
+.foot p{color:#3a332c;font-size:.95rem;font-weight:500;letter-spacing:.04em}
+.foot a{color:var(--accent-dark);font-weight:500;text-decoration:none;padding:10px 4px;display:inline-block}
+.foot a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.foot-brand .logo-cycle{width:46px}}
+
+.reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+@media (max-width:960px){
+  .boxes{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px 20px 18px}
+  .menu.open{display:flex}
+  .menu a{padding:13px 14px}
+  .burger{display:block}
+}
+@media (max-width:760px){
+  .hero-grid,.detail-grid,.contact-grid,.mf-grid{grid-template-columns:1fr}
+  .services{grid-template-columns:1fr}
+  .g-stage{height:56vh;min-height:340px}
+  .g-bar{flex-direction:column;gap:4px}
+}
+@media (max-width:640px){
+  .boxes{grid-template-columns:repeat(2,1fr);gap:12px}
+}
+@media (max-width:540px){
+  .steps{grid-template-columns:1fr}
+  .hero-actions .btn{flex:1;justify-content:center;white-space:nowrap;padding-inline:14px}
+  .detail-media img{min-height:170px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="José Pinhal Arquiteto — início">
+      <span class="logo-plaque"><span class="logo-cycle" data-logo-cycle aria-hidden="true"><img class="on" src="assets/4e2ca37ba103.webp" alt=""><img data-src="assets/0627177a1f92.webp" alt="" fetchpriority="low" decoding="async"><img data-src="assets/3c889ed3de9a.webp" alt="" fetchpriority="low" decoding="async"><img data-src="assets/ecb087488cf6.webp" alt="" fetchpriority="low" decoding="async"><img data-src="assets/d611f1c8710b.webp" alt="" fetchpriority="low" decoding="async"></span></span>
+      <span><b>José Pinhal</b><span>Arquiteto</span></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="menu" id="menu" aria-label="Navegação principal">
+      <a href="#projetos">Projetos</a>
+      <a href="#detalhamento">Detalhamento</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#online">Online</a>
+      <a href="#sobre">Sobre</a>
+      <a class="cta" href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Arquitetura residencial · Uberlândia/MG</p>
+        <h1>O espaço que você vive <em>muda a vida</em> que você leva.</h1>
+        <p class="lead">Olá, eu me chamo José Pinhal, arquiteto há 6 anos, com 8 anos de experiência no mercado. Ao longo da minha jornada, aprendi que cada espaço conta a história de quem habita: as casas têm memórias, histórias e marcas, e o tempo e o desgaste fazem parte da vida dentro e fora das construções. Acredito que os espaços são o reflexo da personalidade de cada morador, e trabalho em parceria com cada cliente para construirmos juntos o melhor para você. Sem julgamentos, sem opiniões pessoais. Eu entro apenas para tornar funcional aquilo que é de extrema importância para você.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#projetos">Ver projetos</a>
+          <a class="btn btn-ghost" href="#contato">Pedir um orçamento</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>8 anos</b><span>de experiência</span></div>
+          <div><b>6 anos</b><span>de formado</span></div>
+          <div><b>Residencial</b><span>casas, aptos e reformas</span></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/8612ffee5f86.jpg" alt="Retrato de José Pinhal de malha vinho, em luz quente, olhando para a câmera" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJETOS: 5 posts independentes + 12 mini quadros com galeria -->
+  <div class="posts-intro" id="projetos">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:0">
+        <p class="eyebrow">Portfólio</p>
+        <h2>Projetos</h2>
+        <p class="lead">Destaques que vale a pena conferir!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 01 -->
+  <section class="post" id="post-casa-terra" style="border-top:0">
+    <div class="wrap">
+      <div class="post-head reveal">
+        <span class="post-num" aria-hidden="true">01</span>
+        <div>
+          <p class="eyebrow">Residencial · Tupaciguara · 2026</p>
+          <h2>Casa Terra</h2>
+        </div>
+      </div>
+      <p class="post-desc reveal">Casa térrea autoral em Tupaciguara — “Terra” vem do lema da cidade, <em>terra matris dei</em>. Uma suíte master, uma suíte de visita e duas demisuítes, com área íntima e social bem setorizadas, living integrado ao jardim de inverno e lavanderia no hall privativo. Terreno de 450 m², 269,20 m² construídos. Uma casa para sobreviver décadas.</p>
+      <div class="gallery" data-gallery="Casa Terra"></div>
+      <div class="post-long reveal">
+        <p>Essa é a Casa Terra — um projeto autoral em Tupaciguara. O nome vem do lema da cidade, “terra matris dei”: terra da mãe de Deus, em latim. Uma casa que nasce do chão onde está.</p>
+        <p>É uma casa térrea, de um só pavimento: uma suíte master, uma suíte de visita e duas demisuítes, com a setorização bem definida entre a área íntima e a área social.</p>
+        <p>O ponto que eu mais gosto: a lavanderia. Ela não fica perto da cozinha, como de costume — fica no hall privativo, com acesso direto aos quartos. Roupa suja, roupa de cama, limpeza e manutenção não passam pela área social. Tudo acontece de forma fluida, prática e organizada — e escondida, só para os moradores.</p>
+        <p>O living é todo integrado e aberto, cheio de janelas e portas que ligam a área externa e o jardim de inverno, trazendo o paisagismo para dentro da casa. Despensa de acesso rápido e lavabo para a área social.</p>
+        <p>A garagem comporta 3 carros cobertos e mais 1 extra. E o terreno é aproveitado por inteiro: 450 m², 269,20 m² construídos.</p>
+        <p>É uma casa para sobreviver décadas. Mesmo com o passar dos anos — e com as marcas que mostram quando ela foi feita — ela continua pertinente no futuro.</p>
+        <p class="obs">Projeto de design de interiores em processo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POST 02 -->
+  <section class="post" id="post-apto-bd">
+    <div class="wrap">
+      <div class="post-head reveal">
+        <span class="post-num" aria-hidden="true">02</span>
+        <div>
+          <p class="eyebrow">Apartamento · Do levantamento à execução · 2024</p>
+          <h2>Apto BD</h2>
+        </div>
+      </div>
+      <p class="post-desc reveal">Apartamento BD — do levantamento à execução. Living, jantar, cozinha e varanda gourmet em um só fluxo: sofá modular em linho cinza, cadeiras azuis em veludo cotelê, freijó, granito preto São Gabriel e o pilar de pedra que costura tudo.</p>
+      <div class="gallery" data-gallery="Apto BD"></div>
+    </div>
+  </section>
+
+  <!-- POST 03 -->
+  <section class="post" id="post-casa-bb">
+    <div class="wrap">
+      <div class="post-head reveal">
+        <span class="post-num" aria-hidden="true">03</span>
+        <div>
+          <p class="eyebrow">Casa de chácara · Interiores e correção arquitetônica · 2025</p>
+          <h2>Casa BB</h2>
+        </div>
+      </div>
+      <p class="post-desc reveal">Casa de chácara plana e contemporânea — projeto de interiores com correção arquitetônica. Mudei o layout para integrar a área gourmet ao living de 65,40 m², e um portal em muxarabi setoriza o hall íntimo sem fechar a luz nem a ventilação. Materiais naturais, bancadas em quartzo branco e muito verde em volta. Uma casa que respira, traz vida e se conecta.</p>
+      <div class="gallery" data-gallery="Casa BB"></div>
+    </div>
+  </section>
+
+  <!-- POST 04 -->
+  <section class="post" id="post-apto-xp">
+    <div class="wrap">
+      <div class="post-head reveal">
+        <span class="post-num" aria-hidden="true">04</span>
+        <div>
+          <p class="eyebrow">Apartamento inteiro · Interiores e detalhamento · 2026</p>
+          <h2>Apto Xp</h2>
+        </div>
+      </div>
+      <p class="post-desc reveal">Apartamento inteiro, do levantamento ao último ponto de luz. Living integrado de 22,08 m² com ilha em quartzito Taj Mahal e mesa em mármore Verde Guatemala, suíte master com closet e piso xadrez verde e branco, quarto da Sofia e banho social — madeira clara, pedra verde e LED quente em todos os ambientes. Render e detalhamento técnico, lado a lado.</p>
+      <div class="gallery" data-gallery="Xp"></div>
+    </div>
+  </section>
+
+  <!-- POST 05 -->
+  <section class="post" id="post-duplex-peres">
+    <div class="wrap">
+      <div class="post-head reveal">
+        <span class="post-num" aria-hidden="true">05</span>
+        <div>
+          <p class="eyebrow">Residencial · Pavimento de convivência · 2026</p>
+          <h2>Duplex Peres</h2>
+        </div>
+      </div>
+      <p class="post-desc reveal">Um pavimento inteiro de convivência: estar, jantar e cozinha num único fluxo, com a ilha como centro da casa. Madeira clara e escura, pedra, vidro e luz natural — e uma escada que é escultura. No andar de cima, o resto da casa.</p>
+      <div class="gallery" data-gallery="Duplex"></div>
+    </div>
+  </section>
+
+  <!-- 12 MINI QUADROS COM GALERIA -->
+  <section id="mais-projetos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Portfólio</p>
+        <h2>Outros projetos</h2>
+      </div>
+      <div class="boxes" id="boxes"></div>
+    </div>
+  </section>
+
+  <!-- GALERIA DOS QUADROS MENORES -->
+  <div class="mini-overlay" id="miniOverlay" hidden>
+    <div class="mini-panel" role="dialog" aria-modal="true" aria-labelledby="miniTitle">
+      <div class="mini-head">
+        <div>
+          <p class="eyebrow" id="miniType"></p>
+          <h2 id="miniTitle"></h2>
+        </div>
+        <button type="button" class="mini-close" id="miniClose" aria-label="Fechar galeria">✕</button>
+      </div>
+      <p class="mini-desc" id="miniDesc"></p>
+      <div class="gallery" id="miniGallery"></div>
+    </div>
+  </div>
+
+  <!-- DETALHAMENTO -->
+  <section id="detalhamento">
+    <div class="wrap detail-grid">
+      <div class="detail-media reveal">
+        <figure>
+          <img src="assets/96eecfaacd73.jpg" alt="Planta de forro e iluminação do Xp, com luminárias, interruptores e quadros de especificações" loading="lazy">
+          <figcaption>Xp — planta de forro e iluminação</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/9c597123eaad.jpg" alt="Corredor do closet da suíte master do Xp com o LED apagado" loading="lazy">
+          <figcaption>Closet com LED apagado</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/a5c8f5922648.jpg" alt="O mesmo corredor do closet do Xp com o LED aceso" loading="lazy">
+          <figcaption>Closet com LED aceso</figcaption>
+        </figure>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Diferencial</p>
+        <h2 style="margin:14px 0 16px">Detalhamento de projeto, sem deixar a obra adivinhar</h2>
+        <p class="lead">Um projeto bonito no 3D só vira casa bem construída quando cada encontro de material, cada ponto e cada medida estão desenhados. É essa entrega que eu faço questão de deixar visível:</p>
+        <ul class="checks">
+          <li><span class="n">01</span><div><b>Executivo detalhado</b><span>Plantas, cortes e ampliações de banheiros, cozinhas e áreas molhadas, com paginação de revestimentos.</span></div></li>
+          <li><span class="n">02</span><div><b>Marcenaria desenhada</b><span>Detalhamento de armários e painéis para o marceneiro orçar e executar sem retrabalho.</span></div></li>
+          <li><span class="n">03</span><div><b>Pontos e compatibilização</b><span>Elétrica, hidráulica e iluminação conferidas com os projetos complementares antes da obra começar.</span></div></li>
+          <li><span class="n">04</span><div><b>Especificação de materiais</b><span>Lista clara de acabamentos, metais e louças — o que foi pensado é o que é comprado.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS + PROCESSO -->
+  <section id="servicos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Serviços</p>
+        <h2>O que eu projeto</h2>
+        <p class="lead">Do primeiro estudo à entrega do executivo, com escopo claro desde a proposta — você sabe exatamente o que está contratando.</p>
+      </div>
+      <div class="services reveal">
+        <article class="service">
+          <span class="num">01</span><h3>Residencial</h3>
+          <p>Casas novas do estudo preliminar ao projeto executivo, prontas para aprovação e obra — e interiores e reformas que traduzem a personalidade de quem mora.</p>
+          <ul><li>Estudo preliminar e anteprojeto</li><li>Projeto executivo detalhado</li><li>Interiores, marcenaria e reformas</li><li>RRT do projeto arquitetônico</li></ul>
+        </article>
+        <article class="service">
+          <span class="num">02</span><h3>Comercial</h3>
+          <p>Salões, cafés e lojas com fluxo, identidade e conforto pensados para quem trabalha e quem entra.</p>
+          <ul><li>Layout e fluxo de atendimento</li><li>Identidade e paleta de materiais</li><li>Reforma e ampliação</li></ul>
+        </article>
+        <article class="service">
+          <span class="num">03</span><h3>Projetos para construtoras</h3>
+          <p>Casas para venda com interiores que ajudam o cliente a se enxergar morando — e design de interiores para as áreas de convivência comum do empreendimento, onde a venda também acontece.</p>
+          <ul><li>Decorado — principalmente ele: o ambiente que vende a unidade</li><li>Áreas de lazer e espaço gourmet</li><li>Hall social, lavanderia, brinquedoteca e academia</li><li>Projeto por casa ou modelo repetido, com versões de acabamento</li><li>Parceria contínua por volume</li></ul>
+        </article>
+      </div>
+      <p class="note">Projetos complementares (estrutura, elétrica e hidráulica) são orçados à parte, com engenheiros parceiros — e eu coordeno a compatibilização deles com a arquitetura.</p>
+
+      <div class="steps reveal" aria-label="Como funciona o processo">
+        <div class="step"><b>1</b><h3>Escuta</h3><p>Conversa sobre terreno, rotina, orçamento e o que a casa precisa resolver.</p></div>
+        <div class="step"><b>2</b><h3>Estudo</h3><p>Primeiras plantas e volumes, com referências de materiais e estilo.</p></div>
+        <div class="step"><b>3</b><h3>Anteprojeto</h3><p>Layout fechado, imagens 3D dos ambientes e estimativa de investimento.</p></div>
+        <div class="step"><b>4</b><h3>Executivo</h3><p>O detalhamento completo: medidas, pontos, paginação e marcenaria.</p></div>
+        <div class="step"><b>5</b><h3>Obra</h3><p>Acompanhamento e suporte à equipe para o projeto sair como desenhado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATENDIMENTO ONLINE -->
+  <section id="online">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Sem sair de casa</p>
+        <h2>Atendimento Online — em todo o Brasil</h2>
+        <p class="lead">Interiores de apartamentos e casas e reformas, projetados à distância para qualquer cidade do Brasil — o mesmo detalhamento de sempre, sem você precisar sair de casa.</p>
+      </div>
+      <div class="steps online-steps reveal" aria-label="Como funciona o atendimento online">
+        <div class="step"><b>1</b><h3>Conversa no WhatsApp</h3><p>Você me chama no WhatsApp e a gente conversa sobre o seu espaço.</p></div>
+        <div class="step"><b>2</b><h3>Levantamento guiado</h3><p>Você faz o levantamento com o meu guia passo a passo — mede, fotografa e filma.</p></div>
+        <div class="step"><b>3</b><h3>Projeto e apresentação</h3><p>Eu desenvolvo o projeto e apresento tudo online.</p></div>
+        <div class="step"><b>4</b><h3>Entrega e acompanhamento</h3><p>Você recebe o projeto completo para executar aí, com acompanhamento online.</p></div>
+      </div>
+      <div class="online-actions reveal">
+        <a class="btn btn-solid" href="https://wa.me/5534991968689?text=Ol%C3%A1%2C%20Jos%C3%A9!%20Quero%20um%20or%C3%A7amento%20de%20projeto%20online.%20Moro%20em%20%5Bcidade%5D%20e%20o%20espa%C3%A7o%20%C3%A9%20%5Bapartamento%2Fcasa%5D." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+        <a class="btn btn-ghost" href="assets/20331d433cb1.pdf" download="Guia de Levantamento — José Pinhal.pdf">Baixar o Guia de Levantamento ↓</a>
+      </div>
+      <p class="online-note">O guia é um PDF passo a passo para você medir, fotografar e filmar o seu espaço — dá para abrir no celular enquanto faz o levantamento.</p>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="wrap about-grid">
+      <div class="about-copy reveal">
+        <p class="eyebrow">Sobre</p>
+        <h2>Pessoal e profissional, porque a vida é uma só</h2>
+        <p>Sou <strong>arquiteto formado há 6 anos, com 8 anos de experiência</strong> em Uberlândia, e projeto do jeito que vivo: com rotina, movimento e senso de humor — mas com um cuidado quase obsessivo pelo detalhe que faz a obra dar certo.</p>
+        <p>Nos últimos anos assinei casas completas, reformas de grande porte, interiores para construtoras e espaços comerciais, atendendo diretamente cada cliente, do primeiro café à entrega das chaves do projeto.</p>
+        <div class="facts">
+          <span class="fact">8 anos de experiência</span>
+          <span class="fact">Formado há 6 anos</span>
+          <span class="fact">📍 Uberlândia / MG</span>
+          <span class="fact">Casas e apartamentos</span>
+          <span class="fact">Reformas</span>
+          <span class="fact">Construtoras</span>
+          <span class="fact">Comercial</span>
+        </div>
+        <p class="pro-data">José de Oliveira Pinhal Neto — Arquiteto e Urbanista — CAU/MG A264806-7</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Contato</p>
+        <h2>Vamos projetar a sua casa?</h2>
+        <p class="lead">Monte a mensagem aqui embaixo e envie pelo WhatsApp, ou me chama no Instagram. Respondo pessoalmente.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-row"><span>Instagram</span><b>@josepinhal.arq</b></div>
+          <div class="contact-row"><span>Telefone</span><b><a href="tel:+5534991968689">(34) 9 9196-8689</a></b></div>
+          <div class="contact-row"><span>E-mail</span><b><a href="mailto:contato@josepinhal.arq.br">contato@josepinhal.arq.br</a></b></div>
+          <div class="contact-row"><span>Cidade</span><b>Uberlândia / MG</b></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+            <a class="btn btn-solid" href="https://www.instagram.com/josepinhal.arq" target="_blank" rel="noopener">Abrir Instagram</a>
+            <button class="btn btn-ghost" id="copyHandle" type="button">Copiar @josepinhal.arq</button>
+          </div>
+          <p class="feedback" id="handleFeedback" aria-live="polite"></p>
+        </div>
+        <form id="brief">
+          <h3>Solicite um orçamento</h3>
+          <p>Descreva o projeto no básico e envie direto para o meu WhatsApp, (34) 9 9196-8689.</p>
+          <label>Seu nome<input name="nome" autocomplete="name" placeholder="Como posso te chamar?"></label>
+          <label>Tipo de projeto
+            <select name="tipo">
+              <option>Casa nova</option><option>Reforma</option><option>Interiores</option>
+              <option>Apartamento</option><option>Comercial</option><option>Parceria com construtora</option>
+            </select>
+          </label>
+          <label>Cidade / bairro<input name="cidade" placeholder="Ex.: Uberlândia — Granja Marileusa"></label>
+          <label>Conte um pouco<textarea name="msg" placeholder="Terreno, tamanho aproximado, prazo que imagina…"></textarea></label>
+          <div class="form-actions">
+            <button class="btn btn-solid" type="submit">Enviar pelo WhatsApp</button>
+            <button class="btn btn-ghost" type="button" id="copyBrief">Copiar mensagem</button>
+          </div>
+          <p class="feedback" id="formFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <!-- ENCERRAMENTO: MANIFESTO -->
+  <section id="manifesto">
+    <div class="wrap mf-grid">
+      <figure class="mf-media reveal">
+        <div class="mf-viewport" id="mfViewport" tabindex="0" role="group" aria-label="Carrossel do manifesto, 14 slides. Use as setas do teclado ou deslize para navegar.">
+          <div class="mf-track" id="mfTrack"></div>
+          <span class="mf-count" id="mfCount" aria-hidden="true"></span>
+          <button type="button" class="mf-arrow prev" id="mfPrev" aria-label="Slide anterior do manifesto">←</button>
+          <button type="button" class="mf-arrow next" id="mfNext" aria-label="Próximo slide do manifesto">→</button>
+        </div>
+        <figcaption>
+          <div class="mf-bar"><span class="mf-caption" id="mfCaption"></span><span class="mf-counter" id="mfCounter" aria-live="polite"></span></div>
+          <div class="mf-dots" id="mfDots" aria-label="Ir para um slide do manifesto"></div>
+          <p class="mf-hint">Deslize ou use as setas</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-media">
+    <img class="foot-img" src="assets/8321dd8ab5b2.jpg" alt="Fachada da Casa Balance: casa térrea contemporânea com cobertura plana, painéis de madeira, jardim frontal e céu azul" loading="lazy">
+  </div>
+  <div class="foot-band">
+    <div class="wrap">
+      <a class="brand foot-brand" href="#inicio" aria-label="José Pinhal Arquiteto — voltar ao início">
+        <span class="logo-cycle" data-logo-cycle aria-hidden="true"><img class="on" src="assets/4e2ca37ba103.webp" alt="" loading="lazy"><img src="assets/0627177a1f92.webp" alt="" loading="lazy" fetchpriority="low" decoding="async"><img src="assets/3c889ed3de9a.webp" alt="" loading="lazy" fetchpriority="low" decoding="async"><img src="assets/ecb087488cf6.webp" alt="" loading="lazy" fetchpriority="low" decoding="async"><img src="assets/d611f1c8710b.webp" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+        <span><b>José Pinhal</b><span>Arquiteto</span></span>
+      </a>
+      <div class="foot">
+        <p>Uberlândia/MG · <a href="mailto:contato@josepinhal.arq.br">contato@josepinhal.arq.br</a> · <a href="https://www.instagram.com/josepinhal.arq" target="_blank" rel="noopener">@josepinhal.arq</a> · © 2021</p>
+        <p>José de Oliveira Pinhal Neto — Arquiteto e Urbanista — CAU/MG A264806-7</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+var PROJECTS=[
+ {name:"Casa Terra",type:"Residencial · Tupaciguara · 2026",cover:"assets/066a946e5e2b.jpg",
+  coverAlt:"Fachada da Casa Terra vista da rua, com portão preto, muro de pedra, muxarabi de madeira e cobertura inclinada",
+  meta:"Fachada, plantas e banho da suíte master",
+  desc:"Casa térrea autoral em Tupaciguara — \u201cTerra\u201d vem do lema da cidade, terra matris dei. Uma suíte master, uma suíte de visita e duas demisuítes, com área íntima e social bem setorizadas, living integrado ao jardim de inverno e lavanderia no hall privativo. Terreno de 450 m², 269,20 m² construídos. Uma casa para sobreviver décadas.",
+  slides:[
+   ["assets/066a946e5e2b.jpg","Fachada da Casa Terra vista da rua: portão de garagem preto, muro de pedra, muxarabi de madeira e cobertura inclinada de madeira com vidro","A fachada da Casa Terra, em Tupaciguara — o nome vem do lema da cidade, terra matris dei."],
+   ["assets/92c654fb15e5.jpg","Pátio interno e garagem da Casa Terra, com piso de pedra, portão de madeira, porta de vidro e a sala de jantar visível","Do pátio, a casa se abre: garagem, madeira e o jardim entrando junto."],
+   ["assets/36b6b16197b1.jpg","Planta baixa da Casa Terra: suíte master, suíte de visita, duas demisuítes, cozinha gourmet, sala de estar, despensa, garagem, jardim de inverno, área de serviço e hall privativo","A planta baixa: área íntima e social bem setorizadas, cada coisa no seu lugar."],
+   ["assets/256562ddd370.jpg","Prancha da Casa Terra com a cobertura e as elevações 01, 04 e 02","Cobertura e elevações — a casa de um só pavimento, desenhada por inteiro."],
+   ["assets/026ce6a30f08.jpg","Prancha da Casa Terra com o quadro de esquadrias, a implantação e a área permeável","Implantação no terreno de 450 m²: 269,20 m² construídos, aproveitando o lote por inteiro."],
+   ["assets/71812fb05114.jpg","Prancha da Casa Terra com os cortes AA, BB e CC e a situação","Os cortes mostram o que a fachada esconde: os volumes e o pé-direito da casa."],
+   ["assets/429a38d97bc8.jpg","Prancha da Casa Terra com as elevações 03 e 05","Elevações 03 e 05 — os fundos e as laterais, com o mesmo cuidado da frente."],
+   ["assets/a0983d90ffb3.jpg","Banho da suíte master da Casa Terra, com banheira solta, duas duchas de teto, forro de madeira e parede de vidro com bananeiras","O banho da suíte master: banheira solta, duas duchas e o verde do lado de fora."],
+   ["assets/d04923f61769.jpg","Banho da suíte master da Casa Terra, com vaso sanitário, parede de pedra e folhagem verde atrás do vidro","No banho master, a pedra e o verde entram pelo vidro — o jardim faz parte do banho."],
+   ["assets/ccac26d66f95.jpg","Banho da suíte master da Casa Terra, com banheira solta de frente para a parede de vidro com pedra e bananeiras","A banheira de frente para o jardim: o banho vira um lugar de estar."]
+  ]},
+ {name:"Duplex",type:"Residencial · Pavimento de convivência · 2026",cover:"assets/eb61b9410752.jpg",
+  coverAlt:"Estar amplo do Duplex, com sofá cinza, poltronas azuis e janelão com vista",
+  meta:"Estar, jantar, cozinha, TV e lavabo",
+  desc:"Um pavimento inteiro de convivência: estar, jantar e cozinha num único fluxo, com a ilha como centro da casa. Madeira clara e escura, pedra, vidro e luz natural — e uma escada que é escultura. No andar de cima, o resto da casa.",
+  slides:[
+   ["assets/08aaa81e872b.jpg","Planta humanizada 2D do pavimento de convivência do Duplex","Antes de qualquer foto, o desenho: estar, jantar e cozinha num único fluxo, sem parede no meio."],
+   ["assets/c247446193dd.jpg","Escada de pedra com guarda-corpo de vidro e mesa de jantar em primeiro plano","A escada não é passagem, é escultura. Vidro, pedra e luz — e ela organiza o duplex inteiro."],
+   ["assets/0cc1803ece76.jpg","Jantar com mesa oval de mármore, cadeiras e painel de madeira escura","A mesa oval e o painel escuro: o jantar é o coração da casa, então ele tinha que ter peso."],
+   ["assets/27385ec6371d.jpg","Jantar com a cozinha ao fundo, ilha e coifa","Da mesa, você vê a cozinha inteira. Quem cozinha não fica de fora da conversa."],
+   ["assets/f5116af75ca6.jpg","Ilha de pedra clara com cinco banquetas pretas e janela com vista verde","A ilha é onde a casa acontece: café da manhã, conversa, jantar rápido. Cinco lugares, sempre à mão."],
+   ["assets/4fbef1ec5208.jpg","Ilha com coifa cilíndrica de inox e despensa de vidro ao fundo","Cozinhar de frente para a casa, não de costas. A coifa marca o centro, a ilha marca o encontro."],
+   ["assets/eb752f60df89.jpg","Bancada da cozinha com armários claros, janela e torre de inox","A janela grande deixa a luz do dia entrar na bancada. Cozinhar aqui não precisa de luz acesa."],
+   ["assets/dfe40367ec3f.jpg","Ilha com coifa vista da sala de jantar, escada ao fundo","Do jantar, a cozinha vira balcão e a escada vira fundo. Tudo se vê, nada se esconde."],
+   ["assets/1eae1cc007bd.jpg","Corredor da cozinha entre a bancada e a ilha","A cozinha trabalha em dois lados: de um, a bancada; do outro, a ilha. Fluxo curto, tudo à mão."],
+   ["assets/4d3e1011ce78.jpg","Cozinha com a despensa de vidro canelado iluminada","A despensa de vidro canelado guarda tudo e some ao mesmo tempo — organiza sem fechar a cozinha."],
+   ["assets/0192fd8e3ff6.jpg","Estante divisória de madeira e despensa de vidro canelado iluminada","A estante divide sem separar: filtra o olhar, guarda os objetos da família e deixa a luz passar."],
+   ["assets/3f95d2e2fdf1.jpg","Sala de TV com painel de madeira, rack verde ripado e poltrona azul","A sala de TV é o canto de recolhimento: madeira, verde e penumbra, no ritmo de quem quer descansar."],
+   ["assets/eb61b9410752.jpg","Estar amplo com sofá cinza, poltronas azuis, tapete redondo e janelão","O estar tinha que ser assim: luz entrando, vista aberta e todo mundo junto no mesmo ambiente."],
+   ["assets/11c90bc0d3a0.jpg","Estar com poltrona azul em primeiro plano e jantar ao fundo","O azul não é enfeite. É o ponto de cor que segura o olhar no meio da madeira e do neutro."],
+   ["assets/0c509fd01ffa.jpg","Lavabo com parede de pedra bruta, teto de madeira com LED e bancada suspensa","O lavabo é pequeno e eu tratei como joia: pedra bruta, madeira e luz quente. Quem entra, repara."],
+   ["assets/2dc3b3cb2f79.jpg","Detalhe da bancada do lavabo, cuba de apoio branca e pedra ao fundo","A cuba de apoio e a bancada suspensa: o lavabo respira, mesmo sendo o menor ambiente da casa."],
+   ["assets/20594edd056e.jpg","Lavabo em ângulo lateral, bancada suspensa com nicho e teto de madeira com LED","Cada detalhe tem função — até o nicho foi desenhado. Nada aqui é por acaso."]
+  ]},
+ {name:"Xp",type:"Apartamento inteiro · Interiores e detalhamento · 2026",cover:"assets/fdb996b22ae4.jpg",
+  coverAlt:"Living do Xp com sofá verde, rack de palha e cozinha ao fundo",
+  meta:"Living, suíte master, quarto da Sofia e banhos",
+  desc:"Apartamento inteiro, do levantamento ao último ponto de luz. Living integrado de 22,08 m² com ilha em quartzito Taj Mahal e mesa em mármore Verde Guatemala, suíte master com closet e piso xadrez verde e branco, quarto da Sofia e banho social — madeira clara, pedra verde e LED quente em todos os ambientes. Render e detalhamento técnico, lado a lado.",
+  slides:[
+   ["assets/fdb996b22ae4.jpg","Render geral do living do Xp, sofá verde e cozinha ao fundo","O living é o coração do Xp. Sofá verde, madeira clara e a cozinha sempre por perto."],
+   ["assets/7c1bcfbdfbc4.jpg","Planta guia do living do Xp, escala 1/25","Antes do render, a planta. Living de 22,08 m², ilha em Taj Mahal e mesa orgânica em Verde Guatemala."],
+   ["assets/5451c4770040.jpg","Living do Xp com ilha, banquinhos verdes e José atravessando o ambiente","Aqui a ilha já virou o centro da casa — e eu atravessando o projeto."],
+   ["assets/c32bf1536326.jpg","Vista 01 do living do Xp, elevação da parede da TV e do rack","Vista 01: a parede da TV desenhada até o último muxarabi."],
+   ["assets/7f5bb3730cf9.jpg","Cozinha do Xp de frente, pedra Taj Mahal e armários de madeira","A cozinha de frente: pedra Taj Mahal, madeira e tudo no seu lugar."],
+   ["assets/74891f56a87d.jpg","Detalhe da cozinha do Xp com gavetas abertas, temperos e panelas","O detalhe que ninguém vê no render de longe: gaveta aberta, tempero no lugar, tudo pensado."],
+   ["assets/7f0f8bda1a37.jpg","Cozinha e ilha do Xp vistas da janela, mesa de jantar ao fundo","Da janela, a cozinha e a ilha se encontram com a mesa."],
+   ["assets/62b48a830d93.jpg","Vista 03 do Xp, elevação da ilha e da área de jantar","Vista 03: a ilha e o jantar, medidos e desenhados."],
+   ["assets/64524a310206.jpg","Ilha do Xp com mesa orgânica de mármore Verde Guatemala e banquinhos verdes","A mesa orgânica em Verde Guatemala e os banquinhos verdes — a pedra verde é a assinatura da casa."],
+   ["assets/b8dbb6e89ee3.jpg","Vista 02 do Xp, elevação da ilha e do sofá","Vista 02: a ilha e o sofá, no mesmo desenho."],
+   ["assets/8c48a8595fe2.jpg","Vista interna da ilha do Xp, jantar e sofá verde","Por dentro da ilha: jantar, sofá e as tapeçarias fechando o living."],
+   ["assets/12442cbe372b.jpg","Levantamento do apartamento Xp, escala 1/50","Tudo começa aqui: o levantamento, o apartamento como foi encontrado."],
+   ["assets/9bc180bfbccc.jpg","Planta de demolição e construção do Xp com paginação de piso e acabamentos","O que sai, o que entra e onde vai cada acabamento — demolir e construir, na mesma planta."],
+   ["assets/f4f4a96160a3.jpg","Legenda de acabamentos do living integrado do Xp","Nada aqui é por acaso: cada material tem nome, referência e metragem."],
+   ["assets/96eecfaacd73.jpg","Planta de forro e iluminação do Xp com interruptores e especificações","Cada ponto de luz foi desenhado antes de existir — forro, luminárias e interruptores."],
+   ["assets/454f7f808383.jpg","Vistas 04 e 05 do banho social do Xp e detalhe da bancada","Banho social: vistas 04 e 05 e o detalhe da bancada, desenhados."],
+   ["assets/e8cf7768eeaa.jpg","Render do banho social do Xp, espelho orgânico e bancada de madeira","O banho social pronto: espelho orgânico, madeira e puxador de pedra."],
+   ["assets/5ea3bfa963e5.jpg","Quarto da Sofia com cama, escrivaninha e LED na cabeceira","O quarto da Sofia: terracota, madeira clara e luz quente na cabeceira."],
+   ["assets/09104509ca2a.jpg","Quarto da Sofia visto do pé da cama, guarda-roupas e TV","Do pé da cama, o quarto inteiro — guarda-roupa, TV e tudo no lugar."],
+   ["assets/6b16504db69d.jpg","Axonométrica em corte da suíte master do Xp, closet, banho e sacada","A suíte master numa só imagem: closet, banho e sacada, em corte."],
+   ["assets/b873e142e04e.jpg","Planta guia da suíte master do Xp, escala 1/25","Planta guia da suíte: 18,83 m², closet, banho e sacada."],
+   ["assets/5219c0a3844d.jpg","Suíte master do Xp com parede de pedra, cabeceira xadrez e piso xadrez","A suíte: parede de pedra, cabeceira xadrez e o piso verde e branco."],
+   ["assets/b1b5b03a3352.jpg","Vista 01 da suíte master do Xp, cama, penteadeira e closet","Vista 01 da suíte: cama, penteadeira e closet, desenhados."],
+   ["assets/9c597123eaad.jpg","Corredor do closet do Xp com o LED apagado","O closet sem luz. Repara bem, porque a próxima imagem muda tudo."],
+   ["assets/a5c8f5922648.jpg","O mesmo corredor do closet do Xp com o LED aceso","O mesmo closet, com o LED aceso. A luz é parte do projeto — não é depois."],
+   ["assets/04d776707666.jpg","Closet do Xp de frente, nicho iluminado e puxadores de pedra verde","O closet de frente: nicho iluminado, pedra verde e madeira."],
+   ["assets/9ad22daecc8f.jpg","Vista 03 do closet do Xp, interior do armário e frente do closet","Vista 03 do closet: por dentro e por fora, tudo desenhado."],
+   ["assets/bb3221502913.jpg","Vista 02 da suíte do Xp, parede da TV e sacada com poltrona","Vista 02 da suíte: a TV, a porta de giro e a sacada."],
+   ["assets/e2306657897d.jpg","Detalhe da penteadeira da suíte do Xp, espelho com LED e piso xadrez","A penteadeira em detalhe: espelho com LED e o piso xadrez ao fundo."],
+   ["assets/80c6a27d1801.jpg","Suíte master do Xp inteira, cama, penteadeira, poltrona bordô e oliveira","A suíte inteira: cama, penteadeira, poltrona bordô e a oliveira na sacada."],
+   ["assets/efa161e8ba69.jpg","Render do banho da suíte do Xp, bancada em Verde Guatemala e box de vidro","O banho da suíte: bancada em Verde Guatemala, nichos com luz e box de vidro."]
+  ]},
+ {name:"Casa BB",type:"Casa de chácara · Interiores e correção arquitetônica · 2025",cover:"assets/2d8f10935802.jpg",
+  coverAlt:"Living da Casa BB com sofá retrátil branco em L, parede de madeira, portal em muxarabi e poltronas em couro caramelo",
+  meta:"Living, gourmet, lavabo, banho da suíte e lavanderia",
+  desc:"Casa de chácara plana e contemporânea — projeto de interiores com correção arquitetônica. Mudei o layout para integrar a área gourmet ao living de 65,40 m², e um portal em muxarabi setoriza o hall íntimo sem fechar a luz nem a ventilação. Materiais naturais, bancadas em quartzo branco e muito verde em volta. Uma casa que respira, traz vida e se conecta.",
+  slides:[
+   ["assets/2d8f10935802.jpg","Render do living da Casa BB: sofá retrátil branco em L, parede de madeira, portal em muxarabi à direita e poltronas em couro caramelo","O sofá em L, a madeira e o portal em muxarabi ao fundo. É aqui que a casa acontece."],
+   ["assets/4f2f963de0ab.jpg","Planta do living da Casa BB, escala 1/25: living de 65,40 m², lavabo, sofá retrátil em L e mesa de jantar para 10 lugares","A planta do living, 65,40 m² — estar, jantar, cozinha e lavabo desenhados num só fluxo."],
+   ["assets/8ea1000eaf62.jpg","Render da cozinha da Casa BB: ilha com três cadeiras de frente, geladeira e torre de fornos ao fundo","A ilha de frente: cooktop de indução, três cadeiras e tudo à mão."],
+   ["assets/39c56c2f41aa.jpg","Vista 01 da cozinha da Casa BB, escala 1/25: painel em MDF cumaru, ilha em quartzo branco e coifa redonda","Vista 01: o painel em MDF cumaru, a ilha em quartzo branco e a coifa redonda."],
+   ["assets/50387c4d118a.jpg","Render da ilha da cozinha da Casa BB: três cadeiras marrons, vaso de flores e coifa de aço","A ilha pelo outro lado — o coração da cozinha e do dia a dia."],
+   ["assets/6235207bcf56.jpg","Vista 02 da cozinha da Casa BB, escala 1/25: armários superiores brancos, torre de forno e micro-ondas e geladeira","Vista 02: os armários brancos, a torre de forno e micro-ondas e a geladeira."],
+   ["assets/ea0af19aac91.jpg","Render do corredor da cozinha da Casa BB: ilha à esquerda e porta ao fundo","O corredor da cozinha: bancada, armários e a porta ao fundo, tudo no lugar."],
+   ["assets/4816f44afb00.jpg","Vista 03 da cozinha da Casa BB, escala 1/25: gavetas da ilha e armário alto com nicho do filtro","Vista 03: as gavetas da ilha e o armário alto com o nicho do filtro."],
+   ["assets/d84635a5a2cb.jpg","Render da integração entre cozinha e living da Casa BB: ilha, janela e sofá à direita","A cozinha e o estar se encontram — a integração que mudou o layout da casa."],
+   ["assets/d32c8de421d4.jpg","Vista 04 do living da Casa BB, escala 1/25: elevação do painel em MDF cumaru, do sofá e do armário alto","Vista 04: o painel em MDF cumaru e o sofá, desenhados."],
+   ["assets/1bf4f4a003d7.jpg","Render do living da Casa BB: parede de pedra com TV, rack com frente em muxarabi, sofá branco em L e parede de madeira","A parede de pedra com a TV e o rack em muxarabi — o living se apresenta assim, de frente."],
+   ["assets/f8eedab421f7.jpg","Vista 06 da Casa BB, escala 1/25: interno do armário e painel em muxarabi de 220","Vista 06: o armário embutido e o painel em muxarabi de 220, desenhados."],
+   ["assets/72cd429e8413.jpg","Render do portal em muxarabi da Casa BB, com a mesa de jantar ao fundo e vista para o jardim","O portal em muxarabi: ele setoriza o hall íntimo sem fechar a luz nem o vento."],
+   ["assets/92bc9e00b231.jpg","Render do gourmet da Casa BB: mesa de jantar com cadeiras de palha, portal em muxarabi e cozinha à direita com nicho de adega","A mesa de jantar para 10 lugares, com as cadeiras de palha e o portal em muxarabi atrás."],
+   ["assets/d006723fbbfe.jpg","Render amplo do living integrado da Casa BB: estar, jantar e gourmet num só fluxo","O living inteiro, de uma ponta à outra — estar, jantar e gourmet no mesmo fluxo."],
+   ["assets/c93b1abbca64.jpg","Render do living da Casa BB com a mesa de jantar e a varanda aberta para o jardim","Do living, o jardim entra pela varanda. A casa é plana e aberta para o verde."],
+   ["assets/2c9707f96884.jpg","Prancha de detalhes da Casa BB: bancada gourmet, mesa de jantar em mármore Michelangelo, ilha, nicho e bancada","Os detalhes desenhados: bancada gourmet, mesa de jantar em mármore Michelangelo, ilha, nicho e bancada."],
+   ["assets/0cfbb1905e85.jpg","Render do lavabo da Casa BB: revestimento em pedra, espelho orgânico, cuba amarela e prateleira de madeira","O lavabo: pedra, espelho orgânico e a cuba amarela."],
+   ["assets/1b6baced5856.jpg","Vista 07 do lavabo da Casa BB, escala 1/25, com o detalhe da bancada","Vista 07 do lavabo, com o detalhe da bancada."],
+   ["assets/edf49ce12b30.jpg","Vista 08 do lavabo da Casa BB, escala 1/25, com a paginação do revestimento","Vista 08 do lavabo: a paginação do revestimento, desenhada."],
+   ["assets/b4fe52e4602f.jpg","Render da lavanderia da Casa BB: tanque, máquina de lavar, chapéus de palha na parede, armários de madeira e bancada branca","A lavanderia: bancada branca, madeira e luz quente — até o serviço tem projeto."],
+   ["assets/e28be39c656a.jpg","Render do banho da suíte da Casa BB: duas cubas brancas, bancada de madeira e nichos iluminados no espelho","As duas cubas e os nichos iluminados do espelho."],
+   ["assets/63ceac081fa9.jpg","Vistas 05, 07 e 08 do banho da suíte da Casa BB, escala 1/25","Vistas 05, 07 e 08 do banho da suíte, desenhadas."],
+   ["assets/9827ed930b05.jpg","Vistas 05 e 07 do banho da suíte da Casa BB, escala 1/25, com a paginação 100×100","Vistas 05 e 07: a paginação 100×100 do banho."],
+   ["assets/adf6e508ed1d.jpg","Render do banho da suíte da Casa BB: banheira solta e box de vidro, paredes em pedra clara","A banheira solta e o box, na pedra clara."],
+   ["assets/c322700baf4f.jpg","Vistas 06 e 08 do banho da suíte da Casa BB, escala 1/25, com paginação e bancada em quartzo branco","Vistas 06 e 08 e a bancada em quartzo branco, desenhadas."],
+   ["assets/063a546555dd.jpg","Render amplo do banho da suíte da Casa BB: duas cubas, banheira solta e box de vidro","O banho da suíte: duas cubas, banheira solta e box de vidro."]
+  ]},
+ {name:"Apto BD",type:"Apartamento · Do levantamento à execução · 2024",cover:"assets/b67f26664a04.jpg",
+  coverAlt:"Render do living e jantar do Apto BD, com sofá em linho cinza, cadeiras azuis e pilar de pedra",
+  meta:"Levantamento, 3D, executivo e execução",
+  desc:"Apartamento BD — do levantamento à execução. Living, jantar, cozinha e varanda gourmet em um só fluxo: sofá modular em linho cinza, cadeiras azuis em veludo cotelê, freijó, granito preto São Gabriel e o pilar de pedra que costura tudo.",
+  slides:[
+   ["assets/b67f26664a04.jpg","Render do living e jantar do Apto BD, com sofá em linho cinza, cadeiras azuis e pilar de pedra","O living e o jantar em um só olhar: sofá em linho cinza claro, cadeiras azuis em veludo cotelê e o pilar de pedra marcando a passagem para a varanda."],
+   ["assets/120cd741c0fa.jpg","Planta do living do Apto BD, escala 1/25, com mesa de jantar e sofá modular","A planta do living, escala 1/25. Mesa de jantar 200x100, sofá modular e cada medida pensada antes do primeiro corte."],
+   ["assets/ebfc7827c1bf.jpg","Living do Apto BD vazio, no contrapiso, durante o levantamento","Aqui começou tudo: o apartamento vazio, no contrapiso, antes de qualquer decisão. É o levantamento — o ponto zero do projeto."],
+   ["assets/51f1498f15bf.jpg","Render em vista superior do living, jantar e varanda do Apto BD","De cima, o projeto inteiro se explica: mesa de jantar para oito, sofá modular e a varanda aberta para a luz."],
+   ["assets/c5fc688ddc07.jpg","Vista 03 do painel da TV do Apto BD, escala 1/25, em freijó e palha indiana","A vista 03 do painel da TV: freijó, palha indiana e perfil de inox na base. Detalhe que só o desenho mostra."],
+   ["assets/18b501cf4078.jpg","Render do estar do Apto BD com painel de freijó, TV e sofá modular","O estar com o painel de freijó, a TV e o sofá com módulos e baú. Tudo desenhado para caber a vida — e as coisas dela."],
+   ["assets/e03592a6f25a.jpg","Perspectiva do sofá modular do Apto BD com os módulos abertos, ao lado da vista 03","O sofá em perspectiva, com os módulos abertos, e a vista 03 ao lado. Móvel desenhado, não comprado pronto."],
+   ["assets/243f0151539b.jpg","Estar do Apto BD pronto, com painel de madeira, sofá modular e cortina","O estar pronto: painel de madeira, sofá com módulos e a cortina filtrando a luz. O 3D virou casa."],
+   ["assets/87f632a3005b.jpg","Sofá do Apto BD de perto, com almofadas azuis","O sofá de perto, com as almofadas azuis. O azul aparece em cada canto do apartamento — é a cor do projeto."],
+   ["assets/af9c910a9c50.jpg","Canto do sofá do Apto BD junto à janela, com puff azul","O canto do sofá junto à janela, com o puff azul. Um lugar para sentar sem pressa."],
+   ["assets/bd58c5b01a72.jpg","Living do Apto BD vazio, de outro ângulo, com janela aberta e vista da cidade","O mesmo living, de outro ângulo. Paredes brancas, janela aberta e a vista da cidade — o que eu tinha em mãos antes de desenhar."],
+   ["assets/32690e41a9a5.jpg","Vista 05 do sofá modular do Apto BD, escala 1/25","A vista 05 do sofá modular: linho cinza claro, 245 cm de desenho sob medida para o living."],
+   ["assets/45b7ccb43fe4.jpg","Render do Apto BD a partir do sofá, com mesa de jantar posta e varanda gourmet ao fundo","Do sofá, a vista é essa: mesa posta, quadros na parede e a churrasqueira da varanda logo ali. Um apartamento para receber."],
+   ["assets/7c8fdc128196.jpg","Estar do Apto BD à noite, com luz quente e mesa de jantar ao fundo","O estar à noite, com a luz quente e o jantar servido ao fundo. É para isso que o projeto existe: para a vida acontecer."],
+   ["assets/ae1a14392d79.jpg","Vista 01 do Apto BD, escala 1/25, com painel iluminado em MDF areia e paginação do piso","A vista 01: o painel iluminado em MDF areia e a paginação do piso começando em 1,29 m². Nada aqui é por acaso."],
+   ["assets/a7c3859fecce.jpg","Render da varanda gourmet do Apto BD, com pia, prateleiras de madeira e churrasqueira embutida","A varanda gourmet: pia, prateleiras de madeira, churrasqueira embutida e planta descendo do alto. O canto mais vivido da casa."],
+   ["assets/bdcb8185cc15.jpg","Render do jantar e da cozinha integrados do Apto BD, com ilha de granito preto","Jantar e cozinha sem parede entre eles. A ilha preta divide sem fechar — e a geladeira some dentro da marcenaria."],
+   ["assets/27d0de596f74.jpg","Vista 02 da sala do Apto BD, escala 1/25, com bancada em granito preto e espelhos lapidados","A vista 02 da sala: a parede que o living vê — bancada em granito preto, espelhos lapidados e pintura branco gelo."],
+   ["assets/ec8f1bcf3456.jpg","Cozinha do Apto BD ainda em obra, com paredes nuas","A cozinha ainda em obra, paredes nuas e tudo por fazer. Foi aqui que a ilha de granito preto começou a existir, primeiro no papel."],
+   ["assets/b174307e0ed9.jpg","Render frontal da ilha de granito preto São Gabriel da cozinha do Apto BD","A ilha de granito preto São Gabriel escovado, de frente. Ela é bancada, é divisória e é o coração da cozinha."],
+   ["assets/a304fe190a94.jpg","Cozinha do Apto BD à noite, com ilha de granito preto e arandelas redondas acesas","A cozinha à noite, com a luz quente acesa. A ilha preta, a geladeira e as arandelas redondas na parede."],
+   ["assets/1fcd0e57fad3.jpg","Ilha de granito preto da cozinha do Apto BD de perto, já em uso","A ilha de perto, já em uso. O granito preto escovado aguenta a rotina — e fica mais bonito com ela."],
+   ["assets/ff11e2a30f47.jpg","Azulejos sendo assentados na parede da cozinha do Apto BD durante a obra","Os azulejos chegando na parede da cozinha, no meio da obra. Cada etapa registrada — do pó ao pronto."],
+   ["assets/bb6f983300aa.jpg","Render da cozinha em L do Apto BD, com cuba, cooktop por indução, forno e lava-louças","A cozinha em L, no 3D: cuba, cooktop por indução, forno e lava-louças — tudo no lugar, antes de existir."],
+   ["assets/c64e98e11ae7.jpg","Vista 04 da cozinha do Apto BD, escala 1/25, com torneira e pontos da lava-louças","A vista 04: torneira, lixeira deslizante de 19 litros e os pontos de água e esgoto da lava-louças. O projeto pensa até nisso."],
+   ["assets/30e1c380e851.jpg","Render da cozinha do Apto BD com vista para o jantar e espelho refletindo o pilar de pedra","Da cozinha, o jantar. O espelho devolve o pilar de pedra e a luz da varanda — o apartamento parece maior do que é."],
+   ["assets/99206b35f34b.jpg","Cozinha do Apto BD à noite, vista do outro lado, com armários escuros","A cozinha de noite, do outro lado. Os armários escuros, a cerâmica da parede e tudo no lugar."],
+   ["assets/2108973d4654.jpg","Vista 01 da cozinha do Apto BD com perspectiva ao lado, mostrando micro-ondas, depurador e forno","A vista 01 da cozinha com a perspectiva ao lado: micro-ondas, depurador e forno, cada um no seu lugar."],
+   ["assets/06fa8845247b.jpg","Render da geladeira embutida na marcenaria de madeira da cozinha do Apto BD, com forno ao lado","A geladeira embutida na marcenaria de madeira, com o forno ao lado. Eletro grande, desenho limpo."],
+   ["assets/b7f90626bcf9.jpg","Vista 02 da cozinha do Apto BD, escala 1/25, com geladeira, gaveteiro e depurador embutido","A vista 02 da cozinha: geladeira, gaveteiro com oito repartições e o depurador embutido. O executivo é onde o projeto vira instrução de obra."],
+   ["assets/c337866fd5f8.jpg","Cozinha do Apto BD de frente à noite, com cuba, cooktop, forno e lava-louças","A cozinha de frente, à noite: cuba, cooktop, forno e a lava-louças. O desenho executado, sem tirar nem pôr."]
+  ]}
+];
+function pad(n){return (n<10?'0':'')+n}
+
+/* galerias dos posts: cada post navega as proprias imagens, no lugar */
+function projectByName(name){
+  for(var i=0;i<PROJECTS.length;i++)if(PROJECTS[i].name===name)return PROJECTS[i];
+  return null;
+}
+document.querySelectorAll('[data-gallery]').forEach(function(el){
+  var p=projectByName(el.getAttribute('data-gallery'));
+  if(!p||!p.slides)return;
+  var idx=0;
+  el.innerHTML=
+    '<div class="g-stage" tabindex="0" role="group" aria-label="Imagens do projeto '+p.name+'">'+
+      '<img alt="" loading="lazy" decoding="async">'+
+      '<span class="g-count" aria-hidden="true"></span>'+
+      '<button type="button" class="g-arrow prev" aria-label="Imagem anterior de '+p.name+'">\u2190</button>'+
+      '<button type="button" class="g-arrow next" aria-label="Próxima imagem de '+p.name+'">\u2192</button>'+
+    '</div>'+
+    '<div class="g-bar"><p class="g-caption"></p><span class="g-counter" aria-live="polite"></span></div>'+
+    '<div class="g-progress" aria-hidden="true"><i></i></div>'+
+    '<button type="button" class="g-thumbs-toggle" aria-expanded="false">Ver todas as '+p.slides.length+' imagens</button>'+
+    '<div class="g-thumbs" hidden></div>';
+  var stage=el.querySelector('.g-stage'),img=stage.querySelector('img'),
+      count=el.querySelector('.g-count'),caption=el.querySelector('.g-caption'),
+      counter=el.querySelector('.g-counter'),bar=el.querySelector('.g-progress i'),
+      toggle=el.querySelector('.g-thumbs-toggle'),thumbs=el.querySelector('.g-thumbs');
+  function buildThumbs(){
+    if(thumbs.children.length)return;
+    p.slides.forEach(function(slide,j){
+      var b=document.createElement('button');
+      b.type='button';
+      b.setAttribute('aria-label','Ver imagem '+(j+1)+' de '+p.slides.length+' de '+p.name);
+      b.innerHTML='<img src="'+slide[0]+'" alt="" loading="lazy" decoding="async">';
+      b.addEventListener('click',function(){go(j)});
+      thumbs.appendChild(b);
+    });
+    thumbs.querySelectorAll('button').forEach(function(b,k){b.setAttribute('aria-current',k===idx?'true':'false')});
+  }
+  function go(j,preload){
+    idx=(j+p.slides.length)%p.slides.length;
+    var slide=p.slides[idx];
+    img.src=slide[0];img.alt=slide[1];
+    caption.textContent=slide[2];
+    count.textContent=pad(idx+1)+' / '+pad(p.slides.length);
+    counter.textContent='Imagem '+pad(idx+1)+' de '+pad(p.slides.length);
+    bar.style.width=((idx+1)/p.slides.length*100)+'%';
+    thumbs.querySelectorAll('button').forEach(function(b,k){b.setAttribute('aria-current',k===idx?'true':'false')});
+    if(preload!==false){var next=new Image();next.src=p.slides[(idx+1)%p.slides.length][0];}
+  }
+  el.querySelector('.g-arrow.prev').addEventListener('click',function(){go(idx-1)});
+  el.querySelector('.g-arrow.next').addEventListener('click',function(){go(idx+1)});
+  stage.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft')go(idx-1);
+    if(e.key==='ArrowRight')go(idx+1);
+  });
+  var touchX=null;
+  stage.addEventListener('touchstart',function(e){touchX=e.changedTouches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(touchX===null)return;
+    var dx=e.changedTouches[0].clientX-touchX;touchX=null;
+    if(Math.abs(dx)>42)go(idx+(dx<0?1:-1));
+  },{passive:true});
+  toggle.addEventListener('click',function(){
+    buildThumbs();
+    var open=thumbs.hidden;
+    thumbs.hidden=!open;
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'Fechar as imagens':'Ver todas as '+p.slides.length+' imagens';
+  });
+  go(0,false);
+});
+
+/* 12 mini quadros: Casa Veneza, Casa 111, Apto BD — Brasília, Casa MC, Salão Francielle Gonçalves, Clínica Odontológica — Clinic Equilybre, Santo Kilo, Grão, Banho Refúgio Mineral, Casa Pátio, Casa Holambra e Apto 901 — Santa Monica */
+var MINI=[
+ {name:"Casa Veneza",type:"Fachada e interiores · Construtora · 2025",cover:"assets/9f2925485133.jpg",
+  coverAlt:"Render da cozinha gourmet da Casa Veneza: ilha com cooktop, mesa de jantar com cadeiras verdes e pendentes",
+  desc:"Casa Veneza — design de fachada e de interiores para construtora, feito para valorização e venda. O arquitetônico chegou pronto e a volumetria ficou intacta: na fachada, escolhi os acabamentos e as cores no padrão da construtora. Os interiores desenvolvi por completo — estar com sofá listrado e painel de TV em madeira, cozinha gourmet com ilha, mesa de jantar com cadeiras verdes e área externa com piscina e cascata. Madeira, pedra clara e verde como acento. Maquete e imagens para venda; sem detalhamento executivo.",
+  slides:[
+   ["assets/9f13d0068a18.jpg","Render da fachada da Casa Veneza: portão da garagem fechado, muro com revestimento da Lurca, plantas e caixa de correio","A fachada como ela se apresenta da rua: volumes claros, o portal marcando a entrada e o revestimento da Lurca com o verde na frente."],
+   ["assets/f6d3d823c557.jpg","Render da fachada da Casa Veneza com o portão aberto e o carro na garagem","A mesma fachada, com a garagem aberta — a casa se mostra inteira, até o carro dentro."],
+   ["assets/5af9968820fa.jpg","Desenho técnico da Casa Veneza: fachada frontal sem muro e com muro, escala 1/50","As elevações, em escala 1/50: a fachada com e sem o muro, desenhadas."],
+   ["assets/c755162eab11.jpg","Planta baixa da Casa Veneza, escala 1/50: sala, cozinha gourmet, 3 quartos, 3 banhos, closet, área de serviço, garagem para 2 carros e piscina com cascata","A planta baixa, em escala 1/50: sala, cozinha gourmet, 3 quartos, garagem para 2 carros e a piscina com cascata."],
+   ["assets/280fb086f77a.jpg","Corte B-B da Casa Veneza, escala 1/50: piscina, cozinha gourmet, área externa e área de serviço","O corte B-B, em escala 1/50: a piscina com 150 cm de profundidade, a cozinha gourmet e a área de serviço."],
+   ["assets/cf60f82f1270.jpg","Render do estar da Casa Veneza: sofá listrado, painel de TV em madeira e janela com persiana","O estar: sofá listrado, painel de TV em madeira e a luz quente entrando pela janela."],
+   ["assets/6a713a5cea96.jpg","Render do estar da Casa Veneza com o sofá visto de costas, painel de TV e porta para o jardim","O estar pelo outro lado — o sofá de costas e a porta aberta para o jardim."],
+   ["assets/21ad9bc579f0.jpg","Render do estar da Casa Veneza em vista superior: sofá listrado, poltrona, painel de TV e tapeçaria","O estar visto de cima: o sofá, a poltrona, o painel de TV e a tapeçaria na parede."],
+   ["assets/60b96263a8f1.jpg","Render do estar e jantar da Casa Veneza: poltrona, sofá listrado, mesa de jantar com cadeiras verdes e pendentes","Do estar, o jantar aparece ao fundo — as cadeiras verdes e os pendentes."],
+   ["assets/884dc3b5fd48.jpg","Render da cozinha e jantar da Casa Veneza: mesa de madeira, cadeiras verdes, pendentes e ilha","A cozinha e o jantar num só olhar: a mesa de madeira, as cadeiras verdes e a parede verde do lado de fora."],
+   ["assets/9f2925485133.jpg","Render da cozinha gourmet da Casa Veneza: ilha com cooktop, mesa de jantar com cadeiras verdes e pendentes","A cozinha gourmet: ilha com cooktop, a mesa com as cadeiras verdes e o muro de pedra lá fora."],
+   ["assets/a46a64cde7d1.jpg","Área externa da Casa Veneza: parede verde com chuveiro, cascata caindo na piscina e cadeira de deck","A área externa: parede verde com chuveiro, a cascata caindo na piscina e o jantar ali, do outro lado do vidro."],
+   ["assets/d46f3a2951a7.jpg","Área da piscina da Casa Veneza: deck de madeira, cadeira rosa, cascata e muro de pedra","A piscina do outro ângulo — o deck de madeira, a cadeira rosa e a cascata no muro de pedra."],
+   ["assets/f217c253ffbb.jpg","Vista do deck da Casa Veneza para a cozinha: cadeira rosa, mesinha roxa, cascata e cadeiras verdes lá dentro","Do deck, a cozinha: a cadeira rosa, a mesinha roxa e, lá dentro, as cadeiras verdes. Dentro e fora se encontram."],
+   ["assets/3ad3bc448d57.jpg","Render da cozinha e jantar da Casa Veneza: ilha, pendentes, cristaleira com taças, geladeira e cadeiras verdes","A cozinha e o jantar: a ilha, a cristaleira com as taças e o muro de pedra com as plantas."],
+   ["assets/02af30809532.jpg","Render da cozinha da Casa Veneza: ilha com cooktop, geladeira, forno, banquetas e painel de treliça de madeira","A ilha de perto: cooktop, geladeira, forno e o painel de treliça de madeira ao lado da cristaleira."],
+   ["assets/04c7609e7443.jpg","Cozinha e jantar da Casa Veneza em ângulo alto: mesa com cadeiras verdes, ilha com cooktop, banquetas e cristaleira","A cozinha e o jantar vistos de cima — a mesa, a ilha e as banquetas, tudo no lugar."],
+   ["assets/831a09fdcdb0.jpg","Detalhe da cozinha da Casa Veneza: cristaleira com taças e vinhos, painel de treliça, geladeira, ilha e lava-louças","O detalhe: a cristaleira com as taças e os vinhos, a treliça, a lava-louças e o LED no revestimento."],
+   ["assets/bf383ab9b152.jpg","Jantar e cozinha da Casa Veneza: mesa com cadeiras verdes, pendentes, cristaleira e ilha com banquetas","A mesa de jantar com as cadeiras verdes, os pendentes e a ilha com as banquetas."],
+   ["assets/0869d62a46c3.jpg","Cozinha da Casa Veneza: ilha, cooktop, geladeira, lava-louças, painel de treliça e coifa cilíndrica","A cozinha por dentro: a ilha, o cooktop, a lava-louças e a coifa cilíndrica."]
+  ]},
+ {name:"Casa 111",type:"Fachada · Condomínio Manhattan · 2023",cover:"assets/b0f5fc304cd8.jpg",
+  coverAlt:"Render da fachada da Casa 111 ao entardecer, com o número 111 na parede e árvore de folhas vermelhas",
+  desc:"Casa 111 — projeto de fachada no condomínio Manhattan, em Uberlândia. O projeto saiu do papel igual ao render: teto de madeira, LED, vidro e verde no terraço, e a fachada com o 111 marcando a entrada. O carrossel conta o arco completo — o projeto, como era antes e a execução.",
+  slides:[
+   ["assets/b0f5fc304cd8.jpg","Render da fachada da Casa 111 ao entardecer: volumes retos, número 111 na parede, árvore de folhas vermelhas e carros na garagem","A fachada como eu desenhei: volumes retos, o 111 marcando a entrada e a árvore vermelha fechando a cena ao entardecer."],
+   ["assets/37506267a9f6.jpg","Garagem e terraço executados da Casa 111, com teto de madeira e porta de vidro, e o render do terraço embutido no canto","Execução x projeto: o terraço como foi desenhado e como ficou — o teto de madeira, o LED e as plantas, iguais ao render."],
+   ["assets/d71ef206cd1b.jpg","A Casa 111 como era antes: telhado colonial, pergolado de madeira, muro de blocos e caminho de pedras","Como era antes: telhado colonial, pergolado e muro de blocos — a casa antes da fachada nova."],
+   ["assets/124a85dec4d0.jpg","Render do terraço da Casa 111: teto de madeira, faixa de LED, poltronas de corda e plantas","O terraço no projeto: teto de madeira, luz quente, as poltronas de corda e o verde entrando pela porta de vidro."],
+   ["assets/59b6fdbefc13.jpg","Fachada executada da Casa 111 vista da rua: acesso com grama e réguas, caixa de correio 111 e garagem","A fachada executada, vista da rua: o acesso com grama e réguas, a caixa de correio 111 e a garagem pronta."],
+   ["assets/820d331f89b0.jpg","Fachada executada da Casa 111 em ângulo baixo, com o jardim em primeiro plano, balizadores e vaso azul","A fachada de outro ângulo — o jardim na frente, os balizadores e a casa como ficou."]
+  ]},
+ {name:"Apto BD — Brasília",type:"Residencial · Design de interiores · 2024",cover:"assets/b421f0d82260.jpg",
+  coverAlt:"Render da cozinha e do estar: a ilha com cooktop e coifa, bancada em granito escuro, torre de madeira com micro-ondas e forno, painel de azulejos à direita, TV na parede de pedra ao fundo, poltrona boucle e sofá branco, janela com vista para o lago e o verde",
+  desc:"Apto BD — Brasília — projeto de design de interiores para um apartamento em Brasília-DF. Estar, jantar e cozinha integrados — a ilha com cooktop e coifa, o painel de azulejos desenhado peça por peça (343 azulejos) e a parede de pedra da TV. E um ambiente só para os cachorros: o quarto pet com azulejo azul, banco de madeira com nichos e patinhas de couro caramelo na parede. O carrossel vai do render ao desenho executivo — o projeto e o detalhamento.",
+  slides:[
+   ["assets/b421f0d82260.jpg","Render da cozinha e do estar: a ilha com cooktop e coifa, bancada em granito escuro, torre de madeira com micro-ondas e forno, painel de azulejos à direita, TV na parede de pedra ao fundo, poltrona boucle e sofá branco, janela com vista para o lago e o verde","A ilha da cozinha: o cooktop, a coifa e a bancada escura — com o estar e a parede da TV logo atrás, tudo num só ambiente."],
+   ["assets/ba8f1c6c4127.jpg","Prancha VISTA 06 + VISTA 07, escala 1/25, com Detalhe 03 e Detalhe Cava 45°: elevações da cozinha com cotas e especificações — MDF Areia Guararapes, MDF Jequitibá Arauco, granito Preto São Gabriel escovado, porcelanato Murani Branco 120×120 Eliane, cortina persiana solar 125×150, prateleiras de aço terracota","As vistas 06 e 07: a cozinha desenhada em elevação — cada medida e cada material, antes de existir."],
+   ["assets/39b428331caf.jpg","Prancha VISTA 06 + VISTA 07 ESTRUTURAL, escala 1/25, com Detalhe Bancada, Det. Puxador Passante 1 cm e Det. Ripado 1×1 cm: a mesma elevação com a estrutura — pilar estrutural, coifa de ilha, esgoto e pontos","A mesma vista, agora estrutural: o pilar, a coifa e os pontos — o desenho que faz a obra acontecer sem improviso."],
+   ["assets/2a4811caee8c.jpg","Render da cozinha de frente: torre de madeira com micro-ondas e forno, ilha com cooktop e coifa, painel de azulejos branco e azul, cuba, janela com vista para o lago e o verde","A cozinha de frente: a torre de madeira, a ilha e o painel de azulejos — com o lago e o verde lá fora."],
+   ["assets/b6fcb70f773f.jpg","Render da bancada secundária: armários altos com vidro texturizado, painel de azulejos, bancada escura, geladeira grande de duas portas e porta de correr com vidro fosco à esquerda","A bancada secundária: os armários de vidro, o painel de azulejos e a geladeira — o apoio da cozinha, com tudo à mão."],
+   ["assets/702dcc83a188.jpg","Prancha VISTA 04 + PAG. COZINHA, escala 1/25: elevação da bancada molhada e da secundária com a paginação dos azulejos e os quantitativos — bancada molhada 144, bancada secundária 96, quantitativo total geral 343 azulejos","A paginação da cozinha: cada azulejo desenhado no lugar — 343 no total, contados um a um."],
+   ["assets/0f430a833f09.jpg","Render geral do estar: as duas poltronas de couro caramelo, o sofá claro, a cristaleira de vidro com esculturas de madeira, a cozinha ao fundo com a ilha e as prateleiras, a mesa de jantar e as cadeiras","O estar inteiro num só quadro: as poltronas de couro, a cristaleira e a cozinha ao fundo — o coração do apartamento."],
+   ["assets/1227b1491379.jpg","Prancha VISTA 05, escala 1/25: elevação da bancada da ilha com as prateleiras de aço terracota, o armário em MDF Areia Guararapes, os painéis em MDF Jequitibá Arauco e o quantitativo abaixo da bancada — 108 azulejos","A vista 05: a bancada da ilha com as prateleiras de aço terracota e o armário em MDF Areia."],
+   ["assets/f15d8dd2f7a4.jpg","Prancha VISTA 04 (painéis), escala 1/25: elevação dos painéis de correr em MDF Jequitibá Arauco, com um espelho entre eles e um nicho baixo","Os painéis de correr em MDF Jequitibá — com o espelho no meio, eles abrem e fecham o estar."],
+   ["assets/72d9a96b2683.jpg","Render da cozinha de lado: torre com micro-ondas e forno, ilha com cooktop e coifa, painel de azulejos, cuba com torneira alta, lava-louças e a janela com a persiana solar e o céu azul","A cozinha de lado: a torre com o forno e o micro-ondas, a ilha, a cuba e a janela com a persiana solar."],
+   ["assets/d8d74583b492.jpg","Render da despensa aberta: o módulo de despensa puxado, com potes de vidro e latas — entre elas, latas de sopa de tomate Campbell's — e a torre de micro-ondas e forno ao lado","A despensa aberta: o módulo puxado, com os potes à vista — tudo no lugar, sem procurar nada."],
+   ["assets/1564653b83ba.jpg","Foto real: o painel de azulejos da cozinha montado no chão, em obra — os azulejos brancos com o desenho azul em linhas e curvas — com a marca \"@quina_azulejaria\" impressa num dos azulejos","O painel de azulejos montado no chão, em obra — o desenho azul saindo do papel."],
+   ["assets/65b03cc2e560.jpg","Render do canto do estar: duas poltronas boucle caramelo, a poltrona de couro caramelo com puff, o tapete redondo cinza, o espelhão refletindo a parede de pedra da TV, o pendente e a planta","O canto do estar: as poltronas boucle, o couro caramelo e o tapete redondo — o lugar de sentar e ficar."],
+   ["assets/57d2cf7064df.jpg","Render do estar com a TV: a poltrona de couro com puff, o tapete redondo cinza, a parede de pedra da TV com prateleiras e quadros, o móvel baixo com frente de palha, a poltrona boucle e a torre de madeira com micro-ondas e forno","O estar com a TV: a parede de pedra, o móvel de palha e a poltrona de couro com puff."],
+   ["assets/236ae3d9e212.jpg","Render do estar com a TV e a janela: a parede de pedra com a TV, o móvel baixo de palha com LED, a poltrona boucle com puff, o sofá branco de costas e a janela com a vista para o lago e o verde","A TV e a janela: a pedra, o móvel baixo com LED e a vista para o lago — o estar olha para fora."],
+   ["assets/10896fefb321.jpg","Render do estar e do jantar: a mesa de jantar de madeira com cadeiras claras, os pendentes cônicos, a cristaleira, a cozinha ao fundo e a parede de pedra da TV","O estar e o jantar: a mesa de madeira, os pendentes e a cozinha ao fundo — um ambiente só."],
+   ["assets/a7e2eb2c7495.jpg","Render da parede da TV de frente: a pedra cinza, a TV, o móvel baixo de palha, a poltrona boucle com puff, as poltronas de couro caramelo, o tapete redondo e os seis quadros na parede","A parede da TV de frente: a pedra cinza, o móvel de palha e as poltronas — o estar inteiro em um quadro."],
+   ["assets/dabc240a14ef.jpg","Render do jantar visto do estar: a mesa de jantar, os pendentes cônicos, o sofá branco de costas, a cristaleira com as esculturas de madeira e a cozinha ao fundo","O jantar visto do estar: a mesa, os pendentes e o sofá branco — com a cozinha e a cristaleira ao fundo."],
+   ["assets/0219ad61d826.jpg","Render do canto do estar com o espelho: a poltrona boucle, a poltrona de couro com puff, o tapete redondo cinza, o espelhão, os seis quadros, a planta e a porta azul","O canto do estar com o espelho: as poltronas, os quadros e a planta — o espelho dobra o ambiente."],
+   ["assets/33a8b65a4e58.jpg","Prancha VISTA 01, escala 1/25: elevação do estar — painéis em MDF Jequitibá Arauco, pintura Branco Gelo Coral, parede da TV e o móvel baixo com rodapé iluminado","A vista 01: o estar em elevação — os painéis de Jequitibá, a parede da TV e o rodapé iluminado."],
+   ["assets/abdab5847c61.jpg","Prancha VISTA 02, escala 1/25: elevação do estar — parede da TV em pedra, móvel baixo, porta e nicho","A vista 02: a parede da TV em pedra, o móvel baixo e a porta — o estar desenhado."],
+   ["assets/8942f2058e35.jpg","Prancha PLANTA GUIA, escala 1/25: planta do banho e do ambiente pet — vaso, box, bebedouro com infra de água e as marcações PAG. 01, 02 e 03 do revestimento","A planta guia: o banho e o ambiente pet — com o bebedouro e a paginação do revestimento marcada."],
+   ["assets/9b05350aa07a.jpg","Render do pet de canto: o banco de madeira com os nichos para os cachorros, os azulejos azuis, as patinhas de couro caramelo na parede, três cachorros, a bolinha laranja e a bandeja com brinquedos","O canto do pet: o banco de madeira com os nichos, os azulejos azuis e as patinhas na parede — um quarto só para eles."],
+   ["assets/15aad57c12c7.jpg","Prancha VISTA 01, 02 e 03 do pet, escala 1/25: elevações do ambiente pet com a paginação do revestimento Gouache Bleu Marine 15,5×15,5 (5,00 m², já com 15% de perda), as pegadas em couro caramelo e o banco em granito Andorinha escovado","As vistas do pet: o revestimento azul, as pegadas de couro caramelo e o banco em granito Andorinha — tudo medido."],
+   ["assets/988b04d5361a.jpg","Render do pet de frente: o banco de madeira com os nichos, os azulejos azuis, as patinhas na parede, os três cachorros e a bolinha laranja no chão","O pet de frente: o banco, os nichos e os cachorros no lugar deles."],
+   ["assets/86acd41ad808.jpg","Render do pet de lado: o banco ao longo da parede, os azulejos azuis, as patinhas, o armário alto, a porta branca e a bolinha laranja","O pet de lado: o banco ao longo da parede, o armário e a porta — o ambiente inteiro."],
+   ["assets/24dd4399fa68.jpg","Prancha DET. BANCO PET + DET. BANCADA B., sem escala: o detalhamento do banco pet em granito Andorinha escovado (base da caminha de 4 cm, pedra dupla) e da bancada B., com a cuba e a torneira","O detalhe do banco pet: o granito Andorinha, a base da caminha e a bancada — o desenho até o último centímetro."]
+  ]},
+ {name:"Casa MC",type:"Residencial · Condomínio Manhattan · 2023",cover:"assets/0523547c8127.jpg",
+  coverAlt:"Render do estar, da cozinha e do jantar integrados da Casa MC: sofá cinza com almofadas azuis, estante de muxarabi, cozinha com armários de vidro e LED, pendentes de vidro e mesa de jantar",
+  desc:"Casa MC — projeto de interiores no condomínio Manhattan, em Uberlândia. Estar, cozinha e jantar integrados, quarto com saída para o deck e a piscina, banho da suíte com banheira e jardim, e a área gourmet com espelho d'água. O carrossel vai do render à casa pronta — o projeto, a obra e a execução.",
+  slides:[
+   ["assets/0523547c8127.jpg","Render do estar, da cozinha e do jantar integrados da Casa MC: sofá cinza com almofadas azuis, estante de muxarabi, cozinha com armários de vidro e LED, 3 pendentes de vidro, mesa de jantar com cadeiras terrosas e poltrona verde","O estar, a cozinha e o jantar num só ambiente: o sofá cinza, a estante de muxarabi e os pendentes de vidro sobre a mesa."],
+   ["assets/ccc847141473.jpg","Render do estar da Casa MC de outro ângulo: sofá com chaise e almofadas azuis, cozinha ao fundo com geladeira cobre, jantar, poltrona verde, quadro colorido e parede de madeira","O estar de outro ângulo — o sofá com chaise, as almofadas azuis e a cozinha ao fundo, com a geladeira cobre."],
+   ["assets/539b04a90ac0.jpg","Render do jantar da Casa MC visto de trás do sofá: painel de madeira, 3 pendentes de vidro, quadro colorido, poltrona verde e painel de TV","O jantar visto do estar: o painel de madeira, os três pendentes e o quadro colorido na parede."],
+   ["assets/5fe084ef4a44.jpg","Render da cozinha da Casa MC de frente: estante de muxarabi com vasos, plantas e livros, armários de vidro com LED, nicho de madeira e 3 banquetas","A estante de muxarabi e a ilha da cozinha — os armários de vidro, o LED e as três banquetas."],
+   ["assets/b494412f3248.jpg","Render da cozinha da Casa MC de perto: cuba, torneira preta, cooktop de indução, forno, armários de vidro com LED e a lavanderia ao fundo","A cozinha de perto: a cuba, a torneira preta, o cooktop e a lavanderia ao fundo."],
+   ["assets/2e3e8c82b6c9.jpg","Render do jantar e da ilha da Casa MC: mesa com cadeiras terrosas e 3 pendentes de vidro, ilha com banquetas, TV na parede e torre de eletros","O jantar e a ilha: a mesa com as cadeiras terrosas, a TV e a torre de eletros."],
+   ["assets/a0397ca69c26.jpg","Render da lavanderia da Casa MC: tanque, máquina de lavar, armários de madeira, cestos de palha no nicho aberto e janela com o verde lá fora","A lavanderia: o tanque, a máquina e os cestos de palha no nicho aberto."],
+   ["assets/7aac826c8530.jpg","Render da área gourmet da Casa MC: teto de madeira ripada, TV, pia, mesa de madeira com 6 cadeiras e o espelho d'água com o verde atrás","A área gourmet: o teto de madeira, a mesa para 6 e o espelho d'água com o verde atrás."],
+   ["assets/f0e560506b30.jpg","Render do gourmet da Casa MC visto da piscina: deck de madeira, espelho d'água, mesa de madeira, painel de tecido colorido na parede e vaso azul","O gourmet visto da piscina: o deck de madeira, o espelho d'água e o painel de tecido na parede."],
+   ["assets/3442dae2bbd7.jpg","Render do quarto da Casa MC: cama com roupa branca e cinza, cabeceira de ripado de madeira com LED, mesinha de trabalho e porta de correr para o deck e a piscina","O quarto: a cama, o ripado de madeira com LED e a porta para o deck e a piscina."],
+   ["assets/1ca08fb82fc9.jpg","Render do quarto da Casa MC de outro ângulo: cama, cabeceira de ripado com LED, mesinha de trabalho e a porta de correr com o verde lá fora","O quarto de outro ângulo — a cama, a mesinha de trabalho e o verde lá fora."],
+   ["assets/959df03600ea.jpg","Render do quarto da Casa MC de frente: cama centralizada, cabeceira de ripado com LED, mesinha com cadeira de palha e quadro na parede","O quarto de frente: o ripado, a mesinha e o quadro na parede."],
+   ["assets/9ed184aced60.jpg","Render do banho da suíte da Casa MC: banheira oval de imersão, parede de pedra, box de vidro, jardim lá fora, 2 chuveiros de teto e vaso","O banho da suíte: a banheira, a pedra, o jardim lá fora e os dois chuveiros."],
+   ["assets/a51a7a7e4177.jpg","Render da banheira da Casa MC de perto: parede de pedra com nicho e LED, janela com o verde e taça e garrafa na borda","A banheira de perto — a pedra, o nicho com LED e o jardim."],
+   ["assets/d7f360e7354a.jpg","Render do banho da Casa MC com os 2 chuveiros de teto: parede de pedra com nichos, banheira, box de vidro e vaso suspenso","O banho com os dois chuveiros: a pedra, os nichos e a banheira."],
+   ["assets/8ba6505a1aec.jpg","Render do banho inteiro da Casa MC: banheira, 2 chuveiros, nichos na pedra, vaso suspenso, porta e a ponta da bancada de madeira","O banho inteiro: a banheira, os chuveiros, o vaso e a porta."],
+   ["assets/5242c0e49198.jpg","Render da bancada do banho da Casa MC: cuba de apoio, espelhão com LED, armário de madeira, toalheiro aquecido e a banheira","A bancada do banho: a cuba, o espelhão com LED e a banheira."],
+   ["assets/f3b661695be4.jpg","Foto da obra da Casa MC: José no banho em construção, conferindo o suporte na parede, com a cuba já instalada e as paredes ainda no reboco","A obra: conferindo o suporte na parede do banho, com a cuba já no lugar."],
+   ["assets/9495a19ab165.jpg","Foto da cozinha pronta da Casa MC: armários de vidro, ilha, geladeira, forno, lava-louças e a máquina de lavar ao fundo","A cozinha pronta: os armários de vidro, a ilha e a geladeira."],
+   ["assets/8ce14335a32b.jpg","Foto do quarto da Casa MC para a piscina: porta de correr, deck de madeira, piscina de água turquesa e plantas","Do quarto para a piscina: o deck de madeira e a água."],
+   ["assets/c234fefdd8d0.jpg","Foto da bancada do banho pronta da Casa MC: espelhão com LED, cuba de apoio, armário de madeira e toalhas vermelhas","A bancada do banho pronta: o espelhão com LED, a cuba e as toalhas."],
+   ["assets/70734840a25b.jpg","Foto do banho pronto da Casa MC: bancada com a cuba, toalhas vermelhas, parede de pedra, tapete vermelho e a banheira","O banho pronto: a bancada, a banheira e a pedra."],
+   ["assets/70e8b292f91d.jpg","Foto do estar da Casa MC à noite: TV, prateleira com quadros, porta preta, plantas e a porta de vidro escura","O estar à noite: a TV, a prateleira e a porta de vidro."],
+   ["assets/183adb5e79b5.jpg","Foto do canto do estar da Casa MC: pilha alta de livros, estante de muxarabi, sofá com manta e vaso de barro com planta","O canto do estar: a pilha de livros e a estante de muxarabi."],
+   ["assets/6ac633ce10a1.jpg","Foto da cozinha da Casa MC na instalação: armários altos sem porta, cooktop, forno e geladeira","A cozinha na instalação: os armários sem porta, o cooktop e o forno."],
+   ["assets/0f4d38d4a4af.jpg","Foto da piscina da Casa MC à noite: deck de madeira, piscina com luz na borda, teto de madeira ripada e a beira da área gourmet","A piscina à noite: o deck, a luz na borda e o teto de madeira."],
+   ["assets/fe0818c6e15b.jpg","Foto da instalação do toalheiro no banho da Casa MC: José e outro trabalhador segurando a barra, com a obra ainda em andamento","A instalação do toalheiro no banho, com a obra ainda em andamento."]
+  ]},
+ {name:"Salão Francielle Gonçalves",type:"Comercial · Design de interiores · 2026",cover:"assets/ed1199d01fed.jpg",
+  coverAlt:"Render da recepção do Salão Francielle Gonçalves: teto verde escuro, pendentes de papel, o nome do salão em dourado na parede, painel vinho ondulado com LED, poltronas azuis e balcão verde curvo",
+  desc:"Salão Francielle Gonçalves — projeto de design de interiores comercial para um salão de beleza. Recepção com o nome em dourado, estações de atendimento e área de lavagem, numa mesma paleta: teto verde escuro, vinho, azul e o LED quente desenhando as curvas. A cor é a identidade do salão. E por trás dos renders, o detalhamento executivo: construtivo, elétrico, luminotécnico e layout, tudo em 1/50.",
+  slides:[
+   ["assets/ed1199d01fed.jpg","Render da recepção do Salão Francielle Gonçalves: teto verde escuro, 3 pendentes de papel, o nome do salão em dourado na parede, painel vinho ondulado com LED, 2 poltronas azuis, balcão verde curvo e quadros de borboleta","A recepção: o teto verde, os pendentes de papel e o nome em dourado na parede — é ela que apresenta o salão antes de qualquer serviço."],
+   ["assets/1805486fb13d.jpg","Render do salão do Salão Francielle Gonçalves: 2 cadeiras de atendimento vinho com espelhos e globos de luz, armário verde, poltrona verde-água, prateleiras de produtos com LED e o balcão da recepção","O salão: as cadeiras vinho de frente para os espelhos, o armário verde e as prateleiras de produtos com LED."],
+   ["assets/7b9fc82528fb.jpg","Render das estações de atendimento do Salão Francielle Gonçalves: 2 cadeiras vinho, 2 espelhos com moldura dourada e globos de luz, armário verde entre as estações, poltrona azul e quadros de borboleta","As estações de atendimento: 2 cadeiras, 2 espelhos com globos de luz e o verde entre elas."],
+   ["assets/12f8746198d1.jpg","Render da lavagem do Salão Francielle Gonçalves: 2 lavatórios com cadeiras vinho, bancada curva vinho, prateleiras de produtos com LED, o nome do salão em dourado na parede e a janela com cactos","A lavagem: os lavatórios, a bancada curva vinho e as prateleiras de produtos — com o nome do salão na parede e os cactos na janela."],
+   ["assets/780bcce67fb4.jpg","Render da lavagem do Salão Francielle Gonçalves de outro ângulo: 2 lavatórios com cadeiras vinho, bancada curva vinho com toalhas dobradas, prateleiras de produtos com LED e expositores de esmaltes na parede","A lavagem de outro ângulo — as toalhas dobradas na bancada e os expositores de esmaltes na parede."],
+   ["assets/9e2d17b57d15.jpg","Prancha construtivo e elétrico do Salão Francielle Gonçalves, escala 1/50: planta com os pontos elétricos, legenda do que é drywall novo e do que já existe e detalhe do módulo lavatório","O construtivo e o elétrico: a planta com todos os pontos — tomadas, interruptores, interfone e os rabichos do LED — e o que é drywall novo e o que já existe."],
+   ["assets/2b27c6d6b9ca.jpg","Prancha luminotécnico do Salão Francielle Gonçalves, escala 1/50: planta de iluminação com os pontos de luz numerados e os interruptores","O luminotécnico: cada ponto de luz numerado, do pendente de papel ao LED da bancada — a luz desenhada antes de existir."],
+   ["assets/271eb1caccf2.jpg","Prancha de layout do Salão Francielle Gonçalves, escala 1/50: planta com o balcão da recepção, as poltronas, as estações com espelhos, o módulo de lavagem e os módulos de esmaltes, com cotas","O layout: o balcão, as poltronas, as estações com os espelhos e a lavagem — tudo no lugar, com medida."]
+  ]},
+ {name:"Clínica Odontológica — Clinic Equilybre",type:"Comercial · Design de interiores · 2023",cover:"assets/9a971b8cc163.jpg",
+  coverAlt:"Render do consultório do Dr. Gustavo Alencar na Clinic Equilybre: cadeira odontológica, o nome do dentista em dourado na parede, teto verde com painel Netflix, armários de madeira, parede verde e pendente dourado",
+  desc:"Clinic Equilybre — projeto de design de interiores comercial para uma clínica odontológica. A recepção com o nome na parede verde, o consultório do Dr. Gustavo Alencar e a espera com o balanço e a frase \"Especialista em autoestima, e bem-estar.\" — numa mesma paleta: verde escuro, madeira, dourado fosco e o LED quente. E por trás dos renders, o detalhamento executivo em 1/25.",
+  slides:[
+   ["assets/9a971b8cc163.jpg","Render do consultório do Dr. Gustavo Alencar na Clinic Equilybre: cadeira odontológica, o nome do dentista em dourado na parede, teto verde com painel Netflix, armários de madeira, parede verde, pendente dourado, mesa com iMac e cadeiras de palhinha","O consultório: a cadeira, o verde, a madeira e o dourado — e o nome do Dr. Gustavo Alencar na parede, com o Netflix no teto para quem está deitado na cadeira."],
+   ["assets/af74a259fd85.jpg","Planta guia do consultório da Clinic Equilybre, escala 1/25: cadeira odontológica, mesa orgânica, divisória de vidro com estrutura dourada, armário aéreo e bancada, com cotas","A planta guia do consultório: a cadeira, a mesa orgânica e a divisória de vidro com a estrutura dourada — tudo em 1/25, com medida."],
+   ["assets/0a1ddc38ec53.jpg","Vista 01 do consultório da Clinic Equilybre, escala 1/25: armários de madeira, parede verde, cuba de apoio e pendente de LED dourado","A vista 01: os armários de madeira, a parede verde e a cuba — com o pendente de LED dourado desenhando a parede."],
+   ["assets/c6c86ddc6040.jpg","Render do consultório da Clinic Equilybre de outro ângulo: divisória de vidro aramado com moldura dourada entre a cadeira odontológica e a mesa orgânica com iMac, cadeiras de palhinha e janela ao fundo","O consultório de outro ângulo — a divisória de vidro aramado com a moldura dourada separando o atendimento da mesa, sem fechar."],
+   ["assets/c64c5ca8296b.jpg","Render da sala de espera da Clinic Equilybre em duas imagens empilhadas: a parede com a frase Especialista em autoestima, e bem-estar, o espelho orgânico e o balanço suspenso; e outro ângulo com a mesa e o iMac","A espera: o balanço suspenso, o espelho orgânico e a parede que diz o que a clínica faz — \"Especialista em autoestima, e bem-estar.\""],
+   ["assets/e7f86ece54e8.jpg","Vista 02 do consultório da Clinic Equilybre, escala 1/25: mesa orgânica, TV, espelho orgânico e porta","A vista 02: a mesa orgânica, a TV e o espelho — o canto do dentista desenhado em 1/25."],
+   ["assets/0fc9d09e2357.jpg","Vista 04 do consultório da Clinic Equilybre, escala 1/25: a cadeira odontológica, a pia e a janela","A vista 04: a cadeira, a pia e a janela — o atendimento com a luz do dia."],
+   ["assets/87042def59a5.jpg","Render da recepção da Clinic Equilybre: o nome da clínica na parede verde, balcão, parede ripada de madeira, TV, cadeiras da espera e planta","A recepção: o nome da Clinic Equilybre na parede verde, o balcão e o ripado de madeira — é ela que apresenta a clínica."],
+   ["assets/d9edace48e61.jpg","Planta guia e vista 05 da recepção da Clinic Equilybre, escala 1/25: o balcão, o painel ripado de madeira e o espelho","A planta guia e a vista 05 da recepção: o balcão, o painel ripado e o espelho — o desenho por trás do render."],
+   ["assets/50f206d5a674.mp4","Vídeo da divisória de vidro do consultório da Clinic Equilybre correndo, com a cadeira odontológica e a mesa no mesmo espaço","O vídeo: a divisória de vidro correndo — o consultório e a mesa no mesmo espaço.","video","assets/16fa2f870aa5.jpg"],
+   ["assets/8dcb760285ab.jpg","Render da recepção da Clinic Equilybre pelo verso: a mesa com iMac e cadeira branca, a estação de café com prateleiras douradas, plantas e a porta","A recepção pelo verso: a mesa com o iMac, a estação de café e as plantas."],
+   ["assets/e9fa491282d3.jpg","Vistas 06, 07 e 08 e detalhe do ripado largo da Clinic Equilybre, escala 1/25: armários, porta verde em ACM e o painel ripado de madeira","As vistas 06, 07 e 08: os armários, a porta verde em ACM e o detalhe do ripado largo."],
+   ["assets/eed63b0a9450.jpg","Vista 03 da recepção da Clinic Equilybre, escala 1/25: porta verde, prateleiras douradas e caixa floreira","A vista 03: a porta verde, as prateleiras douradas e a floreira."],
+   ["assets/b9c0de38eb0e.jpg","Render de detalhe da estação de café da Clinic Equilybre: prateleiras douradas com taças e garrafas, cafeteira, xícaras e plantas sobre o painel de madeira com LED","A estação de café de perto: as prateleiras douradas, as taças e o café — o detalhe que recebe quem espera."],
+   ["assets/9da2f01cc3ce.jpg","Vistas 02 e 04 da recepção da Clinic Equilybre, escala 1/25: a espera com o logo dourado, o espelho, as cadeiras e a parede verde","As vistas 02 e 04 da recepção: a espera com o logo dourado, as cadeiras e a parede verde."],
+   ["assets/40f3a5ae9f0e.jpg","Perspectiva do balcão e vistas 03 e 04 da recepção da Clinic Equilybre, escala 1/25: o balcão em três dimensões e as elevações da espera","A perspectiva do balcão com as vistas 03 e 04 — o balcão desenhado em três dimensões."],
+   ["assets/88e31c8be229.jpg","Render da recepção da Clinic Equilybre de outro ângulo: a mesa com iMac e cadeira branca, a estação de café e as cadeiras da espera","A recepção de outro ângulo: a mesa, o iMac e a estação de café com as cadeiras da espera."]
+  ]},
+ {name:"Santo Kilo",type:"Comercial · Uberlândia · Loja oficial 2022 · Extensão 2024",cover:"assets/b001ea0d624a.jpg",
+  coverAlt:"Render da fachada da tipologia 02 do Santo Kilo, com letreiro colorido, faixa magenta, cubo roxo SK, neon laranja e azulejo azul ao redor da vitrine",
+  desc:"Santo Kilo — projeto comercial em Uberlândia: a unidade 01, loja piloto do outlet multimarcas, e o estudo de 03 tipologias para franquias. A franquia mantém as características da loja 01 — teto azul, neon rosa e verde, ripado de madeira, treliça verde, caixa cinza e azulejo azul na fachada — trabalhadas para novas unidades. A tipologia 02, de 45 a 80 m², é o projeto final apresentado: fachada com letreiro SANTO KILO, cubo SK e neon, e salão de vendas com araras, expositores e caixa.",
+  slides:[
+   ["assets/033f399b6f21.jpg","Render do caixa da unidade 01 do Santo Kilo, de frente: balcão cinza com a palavra CAIXA, placa amarela de pesagem, painel ripado de madeira com LED, neon rosa e verde e teto azul com trilhos e spots","O caixa da unidade 01: o balcão cinza, a pesagem, o painel ripado de madeira com LED e o neon rosa e verde na parede."],
+   ["assets/2bfcbda53e73.jpg","Render do caixa da unidade 01 do Santo Kilo em ângulo: teto inclinado azul com tesouras, trilhos com spots, neon rosa e verde, painel ripado, puffs vermelhos e rosa e painel preto em arco","O caixa de outro ângulo — o teto inclinado azul, os trilhos com spots e o neon atravessando a parede."],
+   ["assets/9b413d6b5774.jpg","Render do lounge da unidade 01 do Santo Kilo: puffs rosa e vermelhos, mesas redondas rosa e verde com cadeiras, painel preto em arco e neon rosa e verde","O lounge da unidade 01: os puffs, as mesinhas coloridas e o painel \"escreva aqui\" — a área das crianças."],
+   ["assets/261d97ffe4b2.jpg","Foto da fachada pronta da unidade 01 do Santo Kilo: prédio branco, faixa magenta, logo colorido SANTO KILO com OUTLET MULTIMARCAS, bandeiras e carros na rua","A fachada pronta da unidade 01: o letreiro colorido, a faixa magenta e a loja na rua."],
+   ["assets/359114ad355c.jpg","Planta da tipologia tipo 01 do Santo Kilo, de 30 a 45 m², loja base com 45 m²: loja, caixa com 2 posições, WC PNE, copa e estoque","Tipologia 01, de 30 a 45 m² — a planta base, com 45 m²: loja, caixa, WC PNE, copa e estoque."],
+   ["assets/2e1570005147.jpg","Planta da tipologia tipo 02 do Santo Kilo, de 45 a 80 m², loja base com 72 m²: loja, caixa com 3 posições, WC PNE, copa, estoque e acesso de funcionários","Tipologia 02, de 45 a 80 m² — a planta base, com 72 m². Essa é o projeto final da franquia."],
+   ["assets/64ed8a5d9341.jpg","Planta da tipologia tipo 03 do Santo Kilo, de 80 a 450 m², loja base com 450 m²: salão de vendas amplo, caixa, escritório, copa, estoque e área de mesas","Tipologia 03, de 80 a 450 m² — a planta base, com 450 m², o formato grande."],
+   ["assets/b001ea0d624a.jpg","Render da fachada da tipologia 02 do Santo Kilo: letreiro colorido SANTO KILO com OUTLET MULTIMARCAS, faixa magenta, cubo roxo SK, neon laranja, azulejo azul e manequins na vitrine","A fachada da tipologia 02: o letreiro SANTO KILO, o cubo SK, o neon e o azulejo azul na vitrine."],
+   ["assets/383dcb0e3e8f.jpg","Render da vitrine da tipologia 02 do Santo Kilo de perto: azulejo azul, neon, manequins, painel de treliça verde, araras com listrados, tênis e roupas dobradas","A vitrine de perto — o azulejo azul, os manequins e a treliça verde lá dentro."],
+   ["assets/75040c538e2c.jpg","Render do salão de vendas da tipologia 02 do Santo Kilo: corredor com araras dos dois lados, pendentes em forma de chapéu, teto azul em caixotões, neon SANTO KILO e caixa cinza ao fundo","O salão de vendas da tipologia 02: as araras dos dois lados, os dobrados, os tênis e o neon SANTO KILO ao fundo."],
+   ["assets/db36ff36def7.jpg","Render das vendas da tipologia 02 do Santo Kilo com o neon: painel de madeira com SANTO KILO aceso, caixa cinza, expositores em treliça verde, balcão iluminado e teto azul","As vendas com o neon: o painel de madeira com o SANTO KILO aceso, o caixa e os expositores em treliça verde."],
+   ["assets/506fa5a66982.jpg","Render das vendas da tipologia 02 do Santo Kilo do lado da vitrine: manequins na vitrine, expositores em treliça verde, balcão iluminado no centro e caixa cinza","As vendas do lado da vitrine — os manequins, os expositores e o balcão iluminado no meio."],
+   ["assets/1ca3f9890e9f.jpg","Render das vendas da tipologia 02 do Santo Kilo do lado do caixa: balcão cinza, neon SANTO KILO no painel de madeira, expositores, balcão iluminado e manequins na vitrine","O caixa da tipologia 02: o balcão cinza, o neon ao fundo e os expositores."],
+   ["assets/34cc7c81ca02.jpg","Render das vendas da tipologia 02 do Santo Kilo visto da entrada: araras dos dois lados, tênis, treliça verde, pendentes e vitrine com manequins e a rua ao fundo","A entrada da loja: as araras, os tênis e a vitrine com a rua lá fora."]
+  ]},
+ {name:"Grão",type:"Comercial · Design de interiores · 2024",cover:"assets/7765b1693cfd.jpg",
+  coverAlt:"Render do balcão do Grão em vista geral: o pendente Oca de palha com a frase em neon, o azulejo Luxor no espelho da bancada, a vitrine de doces, os bancos de corda verde e as mesas de madeira em primeiro plano",
+  desc:"Grão — café bistrô bar: um projeto comercial inspirado na cultura indígena tupi-guarani, com o pendente Oca de palha e neon, o azulejo Luxor, o teto em ondas de linho e o jardim trazido para dentro.",
+  slides:[
+   ["assets/7765b1693cfd.jpg","Render do balcão do Grão em vista geral: o pendente Oca de palha com a frase em neon, o azulejo Luxor no espelho da bancada, a vitrine de doces, os bancos de corda verde e as mesas de madeira em primeiro plano","O balcão e o pendente Oca: o MDF Ouro coberto de palha, o neon em guarani e o azulejo Luxor ao fundo — é o Grão num só quadro."],
+   ["assets/e281b5221428.jpg","Render do pendente Oca do Grão de perto, visto por baixo: a palha nas laterais, a fita de LED quente e a frase em neon, com a cozinha ao fundo — batedeira e liquidificador vermelhos, xícaras, azulejo Luxor e cuba dourada","O pendente Oca de perto: a palha nas laterais, o LED quente e a frase em neon — a luz que abraça o balcão e rebate no teto."],
+   ["assets/e8b2ea026e1c.jpg","Render do canto do salão do Grão: a mesa redonda de madeira com as cadeiras, as plantas grandes, o quadro com duas canoas, os discos tramados na parede e o teto em ondas de linho","O canto do salão: as plantas, o quadro das canoas e os discos tramados na parede — o jardim entrando para dentro."],
+   ["assets/a4f388859ebb.jpg","Render do salão amplo do Grão: o teto em ondas de linho, as mesas redondas de madeira, os discos tramados na parede, a canoa tramada na parede e o pendente Oca ao fundo, sobre o balcão","O salão inteiro: o teto em ondas de linho, as mesas de madeira e a Oca lá no fundo — passado e presente no mesmo espaço."],
+   ["assets/241cb958765f.jpg","Render do canto da cozinha do Grão: o azulejo Luxor, a cuba dourada com a torneira dourada, a cafeteira, a adega climatizada, as xícaras e as tigelas nas prateleiras e o computador com o teclado sobre o balcão","O canto da cozinha: o azulejo Luxor, a cuba dourada, as xícaras na prateleira — e o caixa ali no balcão."],
+   ["assets/bea497e06d12.jpg","Render do acesso aos banheiros e ao lavatório do Grão: a cuba verde de apoio sobre o pedestal, os puxadores de bambu, as faixas de LED, o cesto de vime, o azulejo geométrico vermelho e branco e as ondas de linho refletidas no espelho","O acesso aos banheiros: a cuba verde, os puxadores de bambu e o pé-direito rebaixado com as ondas de linho no espelho."],
+   ["assets/31a8b5d0d904.jpg","Render do banheiro PCD do Grão de lado: a bacia, a cuba preta, o espelho, as barras de apoio, a janela com o bambu ao fundo e o barquinho remando sobre o espelho","O banheiro PCD de lado: a bacia, a cuba preta e o espelho — e o barquinho remando lá em cima. Fofinho, né?"],
+   ["assets/13739e23b487.jpg","Render do banheiro PCD do Grão de frente: a bacia, a cuba preta, o espelho, as barras de apoio, o móbile de penas pendurado num galho e o barquinho remando sobre o espelho","O banheiro PCD de frente: o móbile de penas, o espelho e o barquinho — o detalhe que fecha o projeto."]
+  ]},
+ {name:"Banho Refúgio Mineral",type:"Residencial · Design de interiores · 2026",cover:"assets/89e1a438e45b.jpg",
+  coverAlt:"Render da bancada do Banho Refúgio Mineral de perto: a cuba redonda branca sobre o mármore Verde Guatemala escovado, o móvel de madeira suspenso, o espelho com moldura de madeira e os ganchos orgânicos verdes na parede",
+  desc:"Banho Refúgio Mineral — projeto de design de interiores: o banheiro master de 4,19 m² em pedra bege, madeira e mármore Verde Guatemala escovado, com a bancada de 91,5 cm, o nicho iluminado de 225 cm e as duas duchas de teto sob a janela alta. Do levantamento ao projeto, da obra ao resultado: o antes preto e branco, o detalhamento executivo em 1/25 e a execução com o porcelanato grande sendo assentado.",
+  slides:[
+   ["assets/f5161b88bac5.jpg","Foto do levantamento do Banho Refúgio Mineral: a bancada atual, com móvel branco suspenso, cuba embutida, piso preto, box de vidro, espelho grande e janela alta","O banheiro como era: o móvel branco, a cuba embutida, o piso preto e o box de vidro — o ponto de partida."],
+   ["assets/40b48ee90686.jpg","Foto do levantamento do Banho Refúgio Mineral: a bacia branca e a área do chuveiro, com piso e parede pretos e box de vidro","O antes do outro lado: a bacia e a área do chuveiro, com o piso e a parede pretos."],
+   ["assets/fb864b2f43e5.jpg","Foto do levantamento do Banho Refúgio Mineral: a porta, a parede branca, a bancada branca de lado e o piso preto","A porta e a parede branca, com a bancada de antes — o banheiro inteiro era preto e branco."],
+   ["assets/b3274691bbcc.jpg","Foto do levantamento do Banho Refúgio Mineral de dentro do box: a porta, a luminária quadrada de teto e o perfil do box","De dentro do box: a porta, a luminária de teto e o vidro — o antes por dentro."],
+   ["assets/498c84f6e6a4.jpg","Foto do levantamento do Banho Refúgio Mineral: a bancada de lado, o espelho, a janela alta, o móvel branco e o piso preto","A bancada de antes, de lado: o espelho, a janela alta e o móvel branco."],
+   ["assets/89e1a438e45b.jpg","Render da bancada do Banho Refúgio Mineral de perto: a cuba redonda branca sobre o mármore Verde Guatemala escovado, o móvel de madeira suspenso, o espelho com moldura de madeira e os ganchos orgânicos verdes na parede","A bancada de perto: a cuba redonda branca sobre o mármore Verde Guatemala escovado, o móvel de madeira suspenso e os ganchos orgânicos na parede — o verde que dá o nome ao banho."],
+   ["assets/a35ae5f14287.jpg","Prancha PLANTA BAIXA TÉCNICA do Banho Refúgio Mineral, escala 1/25: BH Master de 4,19 m², com a bancada, as duas duchas de teto e a bacia","A planta baixa: o BH Master de 4,19 m², com a bancada, as duas duchas de teto e a bacia — tudo em 1/25, com medida."],
+   ["assets/8333ca34b204.jpg","Prancha ACABAMENTOS do Banho Refúgio Mineral, escala 1/25: a paginação do piso, os ralos em inox e o peitoril em granito Siena","Os acabamentos: a paginação do piso, os ralos em inox e o peitoril em granito Siena — o desenho por trás do render."],
+   ["assets/304ca8d63b1b.jpg","Prancha FORRO do Banho Refúgio Mineral, escala 1/25: o rasgo de 200 cm para o perfil de LED e as duas duchas marcadas no teto","O forro: o rasgo de 200 cm para o perfil de LED e as duas duchas — a luz desenhada no teto."],
+   ["assets/c2167ad02dc0.jpg","Prancha PERSPECTIVAS NICHO, BANCADA E GANCHO do Banho Refúgio Mineral: o nicho de 225 cm em Verde Guatemala escovado e a bancada de 91,5 × 60 cm","As perspectivas do nicho, da bancada e do gancho: o nicho de 225 cm em Verde Guatemala escovado e a bancada de 91,5 × 60 — tudo medido."],
+   ["assets/df8529c77cb6.jpg","Render do Banho Refúgio Mineral inteiro: as duas duchas de teto, o nicho verde iluminado, a janela alta, o espelho e a bancada com a cuba","O banheiro inteiro: as duas duchas de teto, o nicho verde iluminado e a bancada — o refúgio de uma ponta a outra."],
+   ["assets/ecb18e0f6a7e.jpg","Render da bancada do Banho Refúgio Mineral por cima, através do vidro do box: a cuba com água, a bancada verde com os veios visíveis e o espelho","A bancada por cima, através do vidro do box: o verde da pedra, a cuba com água e o espelho — o detalhe do dia a dia."],
+   ["assets/3d7c2fae52a2.jpg","Prancha VISTA 02 TÉCNICA NICHO do Banho Refúgio Mineral, escala 1/25: o nicho iluminado em Verde Guatemala escovado, com o friso para o LED no topo","A vista 02 do nicho: o nicho iluminado em Verde Guatemala escovado, com o friso para o LED no topo — o desenho técnico em 1/25."],
+   ["assets/f09da1276cb0.jpg","Render do Banho Refúgio Mineral de frente: a bacia branca, as duas duchas de teto, a janela alta com três vãos, o nicho verde iluminado e a bancada","O banheiro de frente: a bacia, as duas duchas, a janela alta e o nicho verde — a luz do dia entrando."],
+   ["assets/c14388826e26.jpg","Prancha com a legenda de luminotécnico e os pontos elétricos do Banho Refúgio Mineral: a fita de LED 3000K, o perfil de embutir e o spot 2700K","O luminotécnico e os pontos elétricos: a fita de LED 3000K, o perfil de embutir e o spot 2700K — cada luz no seu lugar."],
+   ["assets/7ed19470899c.jpg","Prancha LAYOUT do Banho Refúgio Mineral, escala 1/25: BH Master de 4,19 m², com o box piso-teto, o vidro fixo e o toalheiro duplo","O layout: o BH Master de 4,19 m², com o box piso-teto, o vidro fixo e o toalheiro duplo — o desenho que organiza tudo."],
+   ["assets/7cbcfa9862a4.jpg","Prancha VISTA 01 do Banho Refúgio Mineral, escala 1/25: o chuveiro, o espelho com moldura de madeira, os ganchos de mármore Guatemala e o perfil bronze","A vista 01: o chuveiro, o espelho com moldura de madeira, os ganchos de mármore Guatemala e o perfil bronze — o banho desenhado de frente."],
+   ["assets/81f3deeaa436.jpg","Prancha VISTA 02 BOX BLINDEX do Banho Refúgio Mineral, escala 1/25: o box com vidro fixo dos dois lados e porta de correr no meio","A vista 02: o box blindex, vidro fixo e porta de correr — o fechamento do banho."],
+   ["assets/1d7d54c246db.jpg","Prancha VISTA 04 do Banho Refúgio Mineral, escala 1/25: a bancada e a bacia de frente, com o toalheiro duplo e a porta de correr","A vista 04: a bancada e a bacia, com o toalheiro duplo e a porta de correr — o outro lado do banheiro."],
+   ["assets/59bfc6cd6d2f.jpg","Foto da obra do Banho Refúgio Mineral: a demolição, com a parede da janela aberta, o tijolo aparente, os fios soltos e as ferramentas","A obra começa: a demolição — a parede da janela aberta, o tijolo aparente e os fios. O antes saindo."],
+   ["assets/b8eba7b68c7c.jpg","Foto da obra do Banho Refúgio Mineral: o canto com a porta, o conduíte amarelo e a argamassa na parede","O canto da obra: a porta, o conduíte amarelo e a argamassa — o banheiro no osso."],
+   ["assets/a9824b23ec2c.jpg","Foto da obra do Banho Refúgio Mineral: a parede com as marcas da argamassa e o balde","A parede com as marcas da argamassa e o balde — o meio do caminho entre o antes e o depois."],
+   ["assets/8e05dec3e62f.jpg","Foto da obra do Banho Refúgio Mineral: a parede do chuveiro com a hidráulica aparente, o nível e as ferramentas","A parede do chuveiro: a hidráulica, o nível e as ferramentas — o banho sendo redesenhado por dentro."],
+   ["assets/ecbb2d597bd5.jpg","Foto da obra do Banho Refúgio Mineral: o porcelanato grande bege sendo assentado, com os clipes niveladores, a janela e o nicho de tijolo","O porcelanato grande sendo assentado, com os clipes niveladores — a pedra bege chegando, e o nicho de tijolo aparecendo."],
+   ["assets/fe3d88a3d9a6.jpg","Foto da obra do Banho Refúgio Mineral: a parede com o porcelanato e os clipes niveladores, e a lâmpada pendurada","A parede com o porcelanato e os clipes, e a lâmpada pendurada — a obra avançando."],
+   ["assets/7471418fa8d2.jpg","Foto da obra do Banho Refúgio Mineral: a parede do chuveiro com o porcelanato, os clipes niveladores e o ralo","A parede do chuveiro com o porcelanato e os clipes, e o ralo — o banho tomando forma."],
+   ["assets/a182c8f0f107.jpg","Foto da obra do Banho Refúgio Mineral: o canto com o porcelanato e os clipes, a janela e o nicho de tijolo","O canto com o porcelanato, a janela e o nicho de tijolo — quase lá."],
+   ["assets/89e1a438e45b.jpg","Render da bancada do Banho Refúgio Mineral de perto: a cuba redonda branca sobre o mármore Verde Guatemala escovado, o móvel de madeira suspenso, o espelho com moldura de madeira e os ganchos orgânicos verdes na parede","E o resultado: a bancada de perto outra vez — a cuba branca sobre o Verde Guatemala, o móvel de madeira e os ganchos."],
+   ["assets/df8529c77cb6.jpg","Render do Banho Refúgio Mineral inteiro: as duas duchas de teto, o nicho verde iluminado, a janela alta, o espelho e a bancada com a cuba","O banheiro inteiro: as duas duchas, o nicho verde iluminado e a bancada — o refúgio pronto."],
+   ["assets/ecb18e0f6a7e.jpg","Render da bancada do Banho Refúgio Mineral por cima, através do vidro do box: a cuba com água, a bancada verde com os veios visíveis e o espelho","A bancada por cima, através do vidro: o verde da pedra e a cuba com água."],
+   ["assets/f09da1276cb0.jpg","Render do Banho Refúgio Mineral de frente: a bacia branca, as duas duchas de teto, a janela alta com três vãos, o nicho verde iluminado e a bancada","O banheiro de frente: a bacia, as duchas, a janela alta e o nicho verde — a luz do dia entrando."],
+   ["assets/5c250df2fd2b.jpg","Render do Banho Refúgio Mineral do lado da bacia: as duas duchas de teto, o nicho verde iluminado na parede, a toalha no toalheiro e a divisória de vidro","E um último ângulo, do lado da bacia: as duas duchas, o nicho verde na parede e a toalha — o banho como ele ficou."]
+  ]},
+ {name:"Casa Pátio",type:"Residencial · Design de interiores · 2025",cover:"assets/b608223ceac8.jpg",
+  coverAlt:"Render da cozinha da Casa Pátio em vista longa: o azulejo verde, a ilha com a cuba, a geladeira, a estante metálica com discos de vinil e o piso em terrazzo",
+  desc:"Casa Pátio — projeto de design de interiores: a cozinha e o gourmet integrados ao pátio externo, com o azulejo verde, o granito Branco Pitaya e o pergolado de cumaru. E dentro, o quarto e o banheiro na mesma paleta — pedra, madeira, verde e terracota — com o detalhamento executivo em 1/25.",
+  slides:[
+   ["assets/b608223ceac8.jpg","Render da cozinha da Casa Pátio em vista longa: o azulejo verde, a ilha com a cuba, a geladeira, a estante metálica com discos de vinil e o piso em terrazzo","A cozinha em vista longa: o azulejo verde, a ilha e a estante de discos ao fundo — o coração da casa, de uma ponta a outra."],
+   ["assets/039f68a4a4b4.jpg","Prancha LAYOUT da Casa Pátio, escala 1/25: gourmet, pátio externo, cozinha e lavanderia, com a mesa em porcelanato Mystic Green, a bancada em granito Pitaya e a projeção do pergolado de madeira","O layout: gourmet, pátio externo, cozinha e lavanderia — tudo em 1/25, com medida."],
+   ["assets/4c1ddab65269.jpg","Prancha LUMINOTÉCNICO da Casa Pátio, escala 1/50: a planta da cozinha, do gourmet e do pátio com a tabela de luminárias — perfis de LED, spots e arandelas","O luminotécnico: os perfis de LED, os spots e as arandelas desenhados em 1/50."],
+   ["assets/8b75caf1cb4e.jpg","Prancha ELÉTRICO da Casa Pátio, escala 1/50: a planta com a legenda dos pontos elétricos — tomadas do forno, da geladeira, do frigobar e do cooktop, pontos de micro-ondas e de máquina de lavar","O elétrico: cada tomada e cada interruptor no seu lugar — forno, geladeira, cooktop, micro-ondas."],
+   ["assets/753f5e1567bb.jpg","Render da cozinha da Casa Pátio de frente: o azulejo verde, o cooktop, a geladeira, a torre de micro-ondas e forno e a cristaleira iluminada","A cozinha de frente: o azulejo verde, o cooktop, a geladeira e a torre de forno e micro-ondas — com a cristaleira iluminada do lado."],
+   ["assets/d39b435575eb.jpg","Prancha VISTA 03 da Casa Pátio, escala 1/25: a adega de vinhos, a prateleira e a bancada em granito Pitaya, o gavetão, o micro-ondas e o forno elétrico","A vista 03: a adega de vinhos, a prateleira em granito Pitaya e a torre — o desenho por trás do render."],
+   ["assets/1aefc8aceeca.jpg","Render da cozinha da Casa Pátio com a ilha em granito Pitaya, os dois bancos de palha, o cooktop, a geladeira e a lavanderia ao fundo","A ilha de perto: a península em granito Pitaya, os bancos e a lavanderia ao fundo."],
+   ["assets/9165204a8bc3.jpg","Prancha DETALHAMENTO PENÍNSULA da Casa Pátio: pedra em granito Branco Pitaya, cuba 50×40, calha úmida, torre de tomadas e perfil de LED abaixo da bancada","O detalhamento da península: a cuba 50×40, a calha úmida e o perfil de LED — tudo medido."],
+   ["assets/a788e8d1dbb1.jpg","Render da cozinha da Casa Pátio aberta para o gourmet: a península, a poltrona estofada, a porta para a área externa, o forro de madeira e o trilho de LED no teto","A cozinha aberta para o gourmet: a península, a poltrona e a porta para a área externa."],
+   ["assets/a18ea20a105c.jpg","Prancha VISTA 04 e VISTA 01 da Casa Pátio, escala 1/25: o módulo metálico de prateleiras com fundo perfurado iluminado, a mesa em porcelanato Mystic Green e o forro em lambril cumaru","As vistas 04 e 01: a estante metálica com fundo perfurado e a mesa em porcelanato Mystic Green."],
+   ["assets/a88d8190b3c3.jpg","Prancha DETALHAMENTO MESA JANTAR da Casa Pátio: mesa em porcelanato Mystic Green 120×250, base em MDF Pau Ferro e pés niveladores ajustáveis","O detalhamento da mesa de jantar: porcelanato Mystic Green 120×250, com a base em MDF Pau Ferro."],
+   ["assets/0780c9c85333.jpg","Moodboard de materiais da Casa Pátio — terracota, terrazzo, mármore verde, cadeira preta e azulejos branco e verde — sobre o render do gourmet, com a mesa verde, a parede terracota do pátio e o gato preto","O moodboard do gourmet: terracota, verde e madeira — e o gato preto, que já mora no projeto."],
+   ["assets/f5d1b29c51ce.jpg","Prancha VISTA 06 da Casa Pátio, escala 1/25: o pátio externo com o pergolado de madeira cumaru, a parede terracota, o banco iluminado em concreto com floreira e o armário de bicicletas","A vista 06: o pátio externo com o pergolado de cumaru, o banco iluminado e o armário das bicicletas."],
+   ["assets/c29ecc8d6e2c.jpg","Render do pátio externo da Casa Pátio: o pergolado com as sombras no chão, a parede terracota, a árvore, o banco de concreto com almofadas e a mesa de tronco","O pátio: o pergolado, a parede terracota e a árvore — o sol desenhando sombra no chão."],
+   ["assets/23b436c1c028.jpg","Prancha VISTA 05 da Casa Pátio, escala 1/25: o gourmet com a área puleiro dos gatos — prateleiras na parede —, o frigobar, a bancada em granito Pitaya e o teto em lambril cumaru","A vista 05: o gourmet com o puleiro dos gatos — prateleiras desenhadas para eles subirem."],
+   ["assets/1dd6c48592e4.jpg","Render do pátio da Casa Pátio: o pergolado, as duas poltronas de madeira, a mesa de tronco, o gato preto deitado no sol e os puleiros na parede","O pátio com o gato deitado no sol — e os puleiros na parede, que são dele."],
+   ["assets/6a69e447669f.jpg","Render da estante metálica da Casa Pátio de perto: os discos de vinil, a vitrola, os livros, as plantas e o LED quente, com o canto da mesa verde em primeiro plano","A estante de perto: os discos de vinil, a vitrola e os livros — com o LED quente por trás."],
+   ["assets/a00f416ed596.jpg","Render do quarto da Casa Pátio com o moodboard de materiais no topo: a cama com roupa de cama bege, a parede de cabeceira em placas de pedra, a luminária verde articulada, o piso de madeira e a cortina clara","O quarto com o moodboard: a pedra da cabeceira, a madeira, o verde da luminária e o terracota."],
+   ["assets/da1eaf72acfd.jpg","Render do quarto da Casa Pátio de outro ângulo: a cama, a luminária verde, a parede de cabeceira em placas de pedra, as cortinas claras e o piso de madeira","O quarto de outro ângulo: a cama, a luminária verde e a cortina — a luz da manhã entrando."],
+   ["assets/8b8f79288d69.jpg","Render do banheiro da Casa Pátio: a cuba verde de apoio, o espelho com LED, a bancada em madeira, o vaso, a janela e as paredes em pedra","O banheiro: a cuba verde, o espelho com LED e a pedra em tudo — com a janela e o vaso."],
+   ["assets/d1e3b94c09a1.jpg","Render do banheiro da Casa Pátio fechado na bancada: a cuba verde, o espelho, o vaso e a janela","O banheiro de perto: a bancada, a cuba verde e o espelho — o detalhe do dia a dia."],
+   ["assets/6c5d7976a916.jpg","Render do banheiro da Casa Pátio de lado: a cuba verde na bancada e o box com o chuveiro","O banheiro de lado: a cuba verde e o box com o chuveiro."],
+   ["assets/43ba610cd1f0.jpg","Render do banheiro da Casa Pátio do lado do chuveiro: o chuveiro em primeiro plano, o box de vidro e o vaso ao fundo","O banheiro do lado do chuveiro: o box de vidro e o vaso ao fundo."],
+   ["assets/11ff881064c5.jpg","Prancha VISTA 02 da Casa Pátio, escala 1/25, lavanderia e detalhe interno do cabideiro: os gavetões de roupas, a torneira de parede, a prateleira e a bancada em granito Pitaya","A vista 02 da lavanderia: os gavetões, a torneira de parede e o cabideiro."]
+  ]},
+ {name:"Casa Holambra",type:"Residencial · Design de interiores · 2024",cover:"assets/492f0b6ab0f5.jpg",
+  coverAlt:"Render da Casa Holambra visto do jardim: a varanda coberta com teto de madeira ripada escura, a parede de pedra, as portas de vidro para o estar e o jantar, a área gourmet com TV à direita, a mesa redonda de madeira e as plantas em primeiro plano",
+  desc:"Casa Holambra — projeto de design de interiores em Holambra, SP. Estar, jantar e cozinha integrados, varanda coberta e piscina, quartos e banheiro — tudo costurado pela mesma pedra: na parede da TV, lá fora e no quarto, com a madeira clara, o branco e o LED quente.",
+  slides:[
+   ["assets/8a8c13f04d3a.jpg","Render do estar e do jantar integrados da Casa Holambra, visto da sala: parede de pedra com a TV, sofá branco em L, poltronas de couro marrom, mesinhas de madeira, mesa de jantar redonda escura com cadeiras de madeira, pendentes pretos, cristaleira de vidro com LED e as portas de vidro para a varanda","O estar, o jantar e a cozinha num só ambiente: a parede de pedra, o sofá branco e a mesa redonda — com a varanda do lado de fora do vidro."],
+   ["assets/906fb70a4b89.jpg","Render do social da Casa Holambra de frente: parede de pedra com a TV e o rack ripado, sofá branco de costas, mesa de jantar oval escura com cadeiras claras, cristaleira, nicho com TV, geladeira inox e a ilha da cozinha com tampo de granito escuro","O social de frente — a pedra com a TV, a cristaleira e a ilha da cozinha com o tampo escuro."],
+   ["assets/dd7b4fcdfc68.jpg","Render da cozinha da Casa Holambra: ilha com tampo de granito escuro e adega embutida na lateral, mesa de jantar ao fundo, geladeira inox, torre de madeira com micro-ondas e purificador, portas de vidro para o jardim e, ao fundo, a porta vinho e o jardim interno","A ilha da cozinha: o granito escuro, a adega embutida na lateral e a torre de eletros na madeira."],
+   ["assets/d809be6cf279.jpg","Render do jantar e da varanda da Casa Holambra: mesa de jantar oval escura com cadeiras de madeira e estofado claro, ilha da cozinha ao fundo, portas de vidro para a varanda coberta — mesa redonda de madeira, cozinha externa com TV e o verde lá fora","O jantar e a varanda: a mesa escura dentro, a mesa de madeira lá fora e a cozinha externa com TV."],
+   ["assets/492f0b6ab0f5.jpg","Render do exterior da Casa Holambra: varanda coberta com teto de madeira ripada escura, parede de pedra à esquerda, portas de vidro para o estar e o jantar, cozinha externa com TV à direita, mesa redonda de madeira com cadeiras pretas e plantas em primeiro plano","A varanda coberta vista de fora: o teto de madeira, a pedra e o vidro abrindo o social para fora."],
+   ["assets/50f5ea78dd74.jpg","Render da piscina da Casa Holambra em primeiro plano e da casa atrás: varanda coberta com teto de madeira, parede de pedra com a TV, portas de vidro para o estar, mesa redonda de madeira e o piso com faixas de grama","A piscina em primeiro plano e a casa atrás — o social inteiro aberto para o quintal."],
+   ["assets/d9770d11feda.jpg","Render do quintal da Casa Holambra: piscina retangular ao centro, espreguiçadeiras pretas em primeiro plano, palmeira, bananeiras ao longo do muro, a casa e a varanda coberta à direita","O quintal: a piscina, as espreguiçadeiras e o verde em volta."],
+   ["assets/e0d1c739c117.jpg","Render da varanda coberta da Casa Holambra de outro ângulo: mesa redonda de madeira com cadeiras pretas, teto de madeira ripada, parede de pedra, portas de vidro para o estar e plantas — o estar aparece refletido no vidro","A varanda de outro ângulo — a mesa redonda de madeira, as cadeiras pretas e o estar do lado de dentro do vidro."],
+   ["assets/d0ca82720a34.jpg","Render do quarto da Casa Holambra de perto: cama com roupa branca, criado com luminária acesa e a parede de pedra com as prateleiras de madeira iluminadas, com vasos, quadros e um livro aberto","O quarto de perto: a cama, a luminária acesa e a parede de pedra com as prateleiras iluminadas."],
+   ["assets/f78f9aacb0c1.jpg","Render do quarto da Casa Holambra inteiro, de frente: cama centralizada, criados com luminárias, quadros botânicos na parede, parede de pedra com as prateleiras iluminadas à direita e a porta de correr com cortina de voil à esquerda","O quarto inteiro: a cama no centro, os dois criados e a pedra com o LED."],
+   ["assets/a42545afc9ba.jpg","Render do quarto da Casa Holambra visto do pé da cama: cama com roupa branca, parede de madeira com a porta do armário, coluna de pedra, TV na parede da direita e cadeira de palhinha na escrivaninha","O quarto visto do pé da cama — o armário de madeira, a coluna de pedra e a TV na parede."],
+   ["assets/6c90500234cd.jpg","Render de um segundo quarto da Casa Holambra: mesa de estudo com gavetas azul-acinzentadas, TV na parede, prateleiras com livros, cadeira rosa estofada com estrutura dourada, cama com manta estampada e cortina de voil","O segundo quarto: a mesa de estudo, a TV e a cadeira rosa — a cor que aparece só aqui."],
+   ["assets/953ecfbb4844.jpg","Render do banheiro da Casa Holambra: paredes de pedra, armário de espelho arredondado, bancada verde-sálvia com portas e gaveta, torneira preta, vaso branco, luminárias globo na parede e o box de vidro à direita","O banheiro: a pedra, o espelho arredondado e a bancada verde-sálvia."],
+   ["assets/0d8f0b0ffd5b.jpg","Foto da evolução da obra da Casa Holambra, com o texto Evolução Casa Holambra sobre a cozinha pronta: armários de madeira clara, bancada e ilha pretas, frontão de tijolinhos cinza e LED no forro; embaixo, três fotos menores — a ilha vista de outro ângulo, o lavabo com espelho oval e a fachada da casa","A evolução da obra: a cozinha pronta, com a madeira clara e a bancada preta — e, embaixo, a ilha, o lavabo e a fachada."]
+  ]},
+ {name:"Apto 901 — Santa Monica",type:"Residencial · Design de interiores · 2024",cover:"assets/0289063ad442.jpg",
+  coverAlt:"Prancha PLANTA GUIA LIVING do Apto 901 — Santa Monica, escala 1/25: o living inteiro desenhado — estar com sofá modular, jantar com mesa orgânica, cozinha com ilha, bar e lavabo, com as cotas e as marcações das vistas",
+  desc:"Apto 901 — Santa Monica — projeto de design de interiores do living: estar, jantar, cozinha e bar num só ambiente, com a varanda ao fundo. Base clara e quente — pedra, madeira e o ripado — com o verde das plantas e dos quadros como acento, a mesa de jantar oval escura sob os pendentes globo e o bar com cristaleira de vidro canelado sobre a parede de pedra. O carrossel vai da planta guia e das vistas ao render — o desenho e o projeto.",
+  slides:[
+   ["assets/0289063ad442.jpg","Prancha PLANTA GUIA LIVING do Apto 901 — Santa Monica, escala 1/25: o living inteiro desenhado — estar com sofá modular, jantar com mesa orgânica, cozinha com ilha, bar e lavabo, com as cotas e as marcações das vistas","A planta guia do living: estar, jantar, cozinha e bar num só ambiente — o desenho que organiza tudo."],
+   ["assets/93a7fd98fe07.jpg","Dois renders do Apto 901 — Santa Monica lado a lado: à esquerda, o estar com sofá claro de costas, parede de mármore com a TV e rack de madeira; à direita, a varanda com poltrona clara, mesinhas redondas de madeira, painel de madeira com arandelas e a vista lá fora","O estar e a varanda: a parede de mármore com a TV de um lado, a vista aberta do outro."],
+   ["assets/f9a272510bb6.jpg","Prancha VISTA 01 do Apto 901 — Santa Monica, escala 1/25: a parede da TV com o rack, o painel ripado e a porta, com as cotas e as especificações","A vista 01: a parede da TV desenhada em elevação — o rack, o ripado e cada medida."],
+   ["assets/f8532be65da5.jpg","Prancha VISTA 03 do Apto 901 — Santa Monica, escala 1/25: a cozinha e o bar em elevação — cristaleira, bancada, parede de pedra e a porta de entrada, com as cotas","A vista 03: a cozinha e o bar em elevação — a cristaleira, a pedra e a bancada, antes de existir."],
+   ["assets/23180e27f778.jpg","Três renders do Apto 901 — Santa Monica lado a lado: o estar com a TV e o rack de madeira, a cozinha com a ilha vista do sofá e o jantar com a mesa oval escura, cadeiras claras e pendentes globo","Estar, cozinha e jantar: os três ambientes num só olhar, na mesma paleta clara."],
+   ["assets/31c9d5ad640e.jpg","Render da sala de jantar do Apto 901 — Santa Monica: mesa oval escura com cadeiras claras de estrutura preta, pendentes globo acesos, a cozinha com ilha e coifa ao fundo e, à esquerda, o estar com a parede de mármore e a TV","O jantar: a mesa oval escura, as cadeiras claras e os pendentes globo — com a cozinha e o estar logo atrás."],
+   ["assets/80788d273c8b.jpg","Prancha VISTA 04 do Apto 901 — Santa Monica, escala 1/25: o estar em elevação — o sofá, a planta e o rack, com as cotas e as especificações","A vista 04: o estar desenhado em elevação — o sofá, a planta e a luz."],
+   ["assets/506d12b02364.jpg","Render do bar do Apto 901 — Santa Monica: cristaleira de vidro canelado com moldura dourada e LED sobre a parede de pedra, bancada de madeira com as garrafas, adega embaixo, painel de madeira com quadros de folhas verdes e o jantar à esquerda","O bar: a cristaleira dourada sobre a pedra, a bancada de madeira e os quadros de folhas — o ponto de encontro do living."],
+   ["assets/092dd9c5b613.jpg","Prancha VISTA 02 do Apto 901 — Santa Monica, escala 1/25: o painel de madeira com as duas arandelas e o espelho ao lado, com as cotas","A vista 02: o painel de madeira com as arandelas — o detalhe desenhado."],
+   ["assets/c48aa008fcb5.jpg","Prancha VISTA 05 do Apto 901 — Santa Monica, escala 1/25: a cozinha e a porta em elevação, com os armários, a bancada e as cotas","A vista 05: a cozinha e a porta em elevação — cada armário no seu lugar."],
+   ["assets/2a8da91df4f5.jpg","Cinco renders da cozinha do Apto 901 — Santa Monica: a ilha com a coifa cilíndrica e o jantar ao fundo, a torre de madeira com forno e micro-ondas, o nicho iluminado e a geladeira inox, e a ilha com as banquetas claras","A cozinha em cinco olhares: a ilha com a coifa, a torre de madeira, o nicho iluminado e as banquetas."],
+   ["assets/058d41ca8ee3.jpg","Prancha VISTA 10 INTERNO do Apto 901 — Santa Monica, escala 1/25: o interior do armário sob a bancada, com as divisórias, a lixeira deslizante dupla e as cotas","A vista 10 por dentro: as divisórias do armário e a lixeira deslizante — o que não aparece, desenhado."],
+   ["assets/90d54d72ede9.jpg","Prancha VISTA 10 do Apto 901 — Santa Monica, escala 1/25: a bancada sob a janela com cortina persiana solar, as gavetas e o gavetão, com as cotas","A vista 10: a bancada sob a janela, as gavetas e a persiana solar."],
+   ["assets/7372d7f48279.jpg","Prancha do Apto 901 — Santa Monica com a perspectiva da bancada em L com a cuba e o cooktop, a perspectiva do nicho em granito Itaúnas escovado com perfil de LED e o detalhe do acabamento chanfrado das quinas","A bancada e o nicho em perspectiva — e o detalhe do chanfro, que é onde a mão encosta."],
+   ["assets/352f804f7fd6.jpg","Prancha VISTA 09 CORTE do Apto 901 — Santa Monica, escala 1/25: o corte pela ilha com a banqueta, o painel ripado, a coifa e a torre, com as cotas e as especificações","A vista 09 em corte: a ilha, a banqueta e a coifa — a altura de tudo, conferida."],
+   ["assets/baa6d82ffb04.jpg","Prancha VISTA 09 do Apto 901 — Santa Monica, escala 1/25: a ilha ripada com a banqueta, a coifa de teto e o nicho da geladeira em MDF Savana, com as cotas","A vista 09: a ilha ripada, a coifa e o nicho da geladeira em elevação."],
+   ["assets/e868bee41510.jpg","Prancha com o CORTE A e o CORTE B do Apto 901 — Santa Monica: o interior dos armários da cozinha — prateleiras, divisórias, lixeira deslizante dupla, gaveta de temperos e a projeção do cooktop","Os cortes A e B: por dentro dos armários — temperos, talheres e a lixeira, cada coisa no seu lugar."],
+   ["assets/4f8a206f4a0c.jpg","Prancha VISTA 08 do Apto 901 — Santa Monica, escala 1/25: a parede da cozinha inteira — torre com forno, nicho iluminado em granito Itaúnas, gavetas, nicho da geladeira e a porta, com as cotas","A vista 08: a parede da cozinha inteira desenhada — torre, nicho iluminado, gavetas e geladeira."],
+   ["assets/a22a847378d5.jpg","Prancha VISTA 07 do Apto 901 — Santa Monica, escala 1/25: a ilha com as gavetas e gavetões, a lava-louças, a prateleira suspensa e as cotas","A vista 07: a ilha por trás — gavetas, gavetões e a prateleira suspensa."],
+   ["assets/16c199098c89.jpg","Prancha VISTA 06 do Apto 901 — Santa Monica, escala 1/25: a ilha ripada vista de frente, a estrutura metálica branca com a prateleira suspensa e a sanca iluminada, com as cotas","A vista 06: a ilha ripada de frente e a prateleira suspensa na estrutura branca."]
+  ]}
+];
+var boxesEl=document.getElementById('boxes');
+MINI.forEach(function(p){
+  if(p.soon){
+    var soon=document.createElement('div');
+    soon.className='box-soon';
+    soon.setAttribute('aria-label',p.name+', '+p.type+' — em breve');
+    soon.innerHTML='<span class="box-soon-media" aria-hidden="true"><img src="assets/4e2ca37ba103.webp" alt="" loading="lazy"></span>'+
+      '<span class="box-card-body"><span class="eyebrow">'+p.type+'</span><h3>'+p.name+'</h3>'+
+      '<span class="box-card-meta"><b>Em breve</b></span></span>';
+    boxesEl.appendChild(soon);
+    return;
+  }
+  var card=document.createElement('button');
+  card.type='button';
+  card.className='box-card';
+  card.setAttribute('aria-haspopup','dialog');
+  card.setAttribute('aria-label','Abrir a galeria de '+p.name+', '+p.slides.length+' imagens');
+  card.innerHTML='<img src="'+p.cover+'" alt="'+p.coverAlt+'" loading="lazy" decoding="async">'+
+    '<span class="box-card-body"><span class="eyebrow">'+p.type+'</span><h3>'+p.name+'</h3>'+
+    '<span class="box-card-meta"><span>'+p.slides.length+' imagens</span><b>Ver galeria →</b></span></span>';
+  card.addEventListener('click',function(){openMini(p,card)});
+  boxesEl.appendChild(card);
+});
+/* galeria do quadro menor: abre sobre a grade, com legendas e contador */
+var miniOverlay=document.getElementById('miniOverlay'),
+    miniPanel=miniOverlay.querySelector('.mini-panel'),
+    miniType=document.getElementById('miniType'),
+    miniTitle=document.getElementById('miniTitle'),
+    miniDesc=document.getElementById('miniDesc'),
+    miniGallery=document.getElementById('miniGallery'),
+    miniClose=document.getElementById('miniClose'),
+    miniProject=null,miniIdx=0,miniReturnFocus=null;
+function miniGo(j,preload){
+  if(!miniProject)return;
+  var slides=miniProject.slides;
+  miniIdx=(j+slides.length)%slides.length;
+  var slide=slides[miniIdx];
+  var stage=miniGallery.querySelector('.g-stage');
+  var img=stage.querySelector('img');
+  var vid=stage.querySelector('video');
+  if(vid&&!vid.paused)vid.pause();
+  if(slide[3]==='video'){
+    img.hidden=true;img.removeAttribute('src');
+    vid.hidden=false;vid.src=slide[0];vid.poster=slide[4]||'';vid.setAttribute('aria-label',slide[1]);
+  }else{
+    if(vid){vid.hidden=true;vid.removeAttribute('src');vid.load();}
+    img.hidden=false;img.src=slide[0];img.alt=slide[1];
+  }
+  miniGallery.querySelector('.g-caption').textContent=slide[2];
+  miniGallery.querySelector('.g-count').textContent=pad(miniIdx+1)+' / '+pad(slides.length);
+  miniGallery.querySelector('.g-counter').textContent='Imagem '+pad(miniIdx+1)+' de '+pad(slides.length);
+  miniGallery.querySelector('.g-progress i').style.width=((miniIdx+1)/slides.length*100)+'%';
+  miniGallery.querySelectorAll('.g-thumbs button').forEach(function(btn,k){btn.setAttribute('aria-current',k===miniIdx?'true':'false')});
+  var nextSlide=slides[(miniIdx+1)%slides.length];
+  if(preload!==false&&nextSlide[3]!=='video'){var next=new Image();next.src=nextSlide[0];}
+}
+function openMini(p,card){
+  miniProject=p;miniReturnFocus=card;
+  miniType.textContent=p.type;
+  miniTitle.textContent=p.name;
+  miniDesc.textContent=p.desc;
+  miniGallery.innerHTML=
+    '<div class="g-stage" tabindex="0" role="group" aria-label="Imagens do projeto '+p.name+'">'+
+      '<img alt="" loading="lazy" decoding="async">'+
+      '<video controls playsinline preload="none" hidden></video>'+
+      '<span class="g-count" aria-hidden="true"></span>'+
+      '<button type="button" class="g-arrow prev" aria-label="Imagem anterior de '+p.name+'">\u2190</button>'+
+      '<button type="button" class="g-arrow next" aria-label="Próxima imagem de '+p.name+'">\u2192</button>'+
+    '</div>'+
+    '<div class="g-bar"><p class="g-caption"></p><span class="g-counter" aria-live="polite"></span></div>'+
+    '<div class="g-progress" aria-hidden="true"><i></i></div>'+
+    '<button type="button" class="g-thumbs-toggle" aria-expanded="false">Ver todas as '+p.slides.length+' imagens</button>'+
+    '<div class="g-thumbs" hidden></div>';
+  var stage=miniGallery.querySelector('.g-stage'),
+      toggle=miniGallery.querySelector('.g-thumbs-toggle'),
+      thumbs=miniGallery.querySelector('.g-thumbs');
+  function buildThumbs(){
+    if(thumbs.children.length)return;
+    p.slides.forEach(function(slide,j){
+      var btn=document.createElement('button');
+      btn.type='button';
+      btn.setAttribute('aria-label','Ver imagem '+(j+1)+' de '+p.slides.length+' de '+p.name);
+      btn.innerHTML='<img src="'+(slide[3]==='video'?slide[4]:slide[0])+'" alt="" loading="lazy" decoding="async">';
+      btn.addEventListener('click',function(){miniGo(j)});
+      thumbs.appendChild(btn);
+    });
+    thumbs.querySelectorAll('button').forEach(function(btn,k){btn.setAttribute('aria-current',k===miniIdx?'true':'false')});
+  }
+  miniGallery.querySelector('.g-arrow.prev').addEventListener('click',function(){miniGo(miniIdx-1)});
+  miniGallery.querySelector('.g-arrow.next').addEventListener('click',function(){miniGo(miniIdx+1)});
+  var touchX=null;
+  stage.addEventListener('touchstart',function(e){touchX=e.changedTouches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(touchX===null)return;
+    var dx=e.changedTouches[0].clientX-touchX;touchX=null;
+    if(Math.abs(dx)>42)miniGo(miniIdx+(dx<0?1:-1));
+  },{passive:true});
+  toggle.addEventListener('click',function(){
+    buildThumbs();
+    var open=thumbs.hidden;
+    thumbs.hidden=!open;
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'Fechar as imagens':'Ver todas as '+p.slides.length+' imagens';
+  });
+  miniOverlay.hidden=false;
+  document.documentElement.style.overflow='hidden';
+  miniPanel.scrollTop=0;
+  miniGo(0,false);
+  miniClose.focus();
+}
+function closeMini(){
+  var v=miniGallery.querySelector('.g-stage video');
+  if(v&&!v.paused)v.pause();
+  miniOverlay.hidden=true;
+  miniProject=null;
+  document.documentElement.style.overflow='';
+  if(miniReturnFocus)miniReturnFocus.focus();
+}
+miniClose.addEventListener('click',closeMini);
+miniOverlay.addEventListener('click',function(e){if(e.target===miniOverlay)closeMini()});
+document.addEventListener('keydown',function(e){
+  if(miniOverlay.hidden)return;
+  if(e.key==='Escape')closeMini();
+  if(e.key==='ArrowLeft')miniGo(miniIdx-1);
+  if(e.key==='ArrowRight')miniGo(miniIdx+1);
+});
+
+/* carrossel do manifesto, no encerramento: 14 slides, setas, bolinhas e deslize.
+   (O video do AP JP saiu do encerramento em 2026-12-29 e os arquivos foram
+   apagados em 2027-01-01, para deixar o site leve.) */
+/* caminhos completos e literais, como nos projetos: a exportacao em arquivo
+   unico (site publicado) embute cada imagem pelo caminho literal; caminho
+   montado por concatenacao nao e embutido e a imagem quebra no site no ar
+   (foi o que aconteceu em 2027-01-01: os 14 slides deram 404). */
+var MANIFESTO=[
+ ["assets/3603011bcbc7.jpg","Capa","Capa do manifesto em vinho: símbolo JP em creme e o texto: Esse sou eu — ou melhor, o Neto. Manifesto · 2027"],
+ ["assets/85437ec2642f.jpg","Infância","Compilado de fotos da infância de José sobre a faixa vinho com o texto: Neto (como gostava de ser chamado por achar Zé nome de velho). Cresci numa casinha simples: dois quartos, chão vermelhão e telha de amianto. Sonhava muito e vivia numa realidade paralela, desenhando à mão: carrinhos, casas, pessoas, árvores."],
+ ["assets/ff6d81b539b4.jpg","O açougue do pai","Slide de texto em vinho, o açougue do pai: Desde cedo, fui ensinado a trabalhar no açougue do meu pai: limpando, fazendo pequenas entregas e fritando banha no tacho para venda engarrafada."],
+ ["assets/d779050c1faa.jpg","Prata, computador, carpintaria","Slide de texto em vinho: Aos 14, me mudei para o Prata e ganhei dos meus tios meu primeiro computador — desses antigos, sem internet. Nele, passava horas desenhando fachadas e casinhas no Paint. Aos 16, trabalhei numa carpintaria. Aos 18, comecei arquitetura, mas tive que trancar."],
+ ["assets/75170aa00837.jpg","Faber-Castell","Selfie de José no pátio da Faber-Castell, no Prata, sobre a faixa vinho com o texto: Por 3 anos e meio, trabalhei na Faber-Castell, manuseando madeira bruta para a confecção de lápis de colorir — uma empresa linda, da qual sou muito grato, com vários benefícios, mesmo com um trabalho extremamente cansativo."],
+ ["assets/6a233a8fcabf.jpg","O ônibus das 17h","Selfie de José dentro do ônibus, sobre a faixa vinho com o texto: Retomei os estudos em 2016, trabalhando o dia inteiro e de madrugada para custear tudo e pegando ônibus todos os dias — ida e volta de Prata a Uberlândia, pegava o ônibus às 17h e chegava em casa à meia-noite."],
+ ["assets/47a638fd1af5.jpg","Auxiliar financeiro","José no computador, como auxiliar financeiro, sobre a faixa vinho com o texto: Me mudei para Uberlândia e comecei a trabalhar como auxiliar financeiro por seis meses. Depois, mudei de setor dentro da mesma empresa para ganhar mais, conseguir trazer minha mãe para morar comigo e poder voltar aos estudos."],
+ ["assets/013a64cd74f5.jpg","Recapagem","José de boné, na época da recapagem, sobre a faixa vinho com o texto: Saí do financeiro e passei a trabalhar na recapagem de pneu de caminhão. Trouxe minha mãe para morar comigo e me formei em 2020."],
+ ["assets/3a6c56c7fa49.jpg","Pandemia","José sentado em pallets ao lado de pneus de caminhão, sobre a faixa vinho com o texto: Continuei na recapagem até a pandemia. A empresa fechou. Decidi que era o momento de iniciar dentro da arquitetura, fazendo estágios."],
+ ["assets/45699fd92daa.jpg","Estágios e a sociedade","Slide de texto em vinho: Passei por 3 escritórios como estagiário — no primeiro, 3 meses sem salário. Depois abri uma sociedade com a Júlia, o NOS Studio. Em 2025, passamos por um rebranding, reconhecendo nossa marca. E agora, no final de 2026, nossa sociedade se encerra."],
+ ["assets/a551ac35b114.jpg","O retorno","Slide de texto em vinho: E agora, em 2027, com muita coragem e vontade de mostrar o meu verdadeiro potencial, eu — o Neto, lúdico e sonhador — voltei, mas aceitando o Zé que hoje me tornei. Quero construir meu espaço de acordo com as minhas vivências e contar, através dos projetos, as histórias de cada pessoa."],
+ ["assets/a9f34455b35f.jpg","8 anos de experiência","Slide de texto em vinho: São 8 anos de experiência dentro do mercado, sendo 6 anos formado. Vi, vivi, aprendi, errei, corrigi e aprendi que cada etapa da vida leva a gente a um lugar que jamais esperaríamos estar. Hoje, aos 32 anos retomo minha autonomia como pessoa física e profissional. E espero que essa nova etapa alcance os espaços que um dia tanto sonhei no passado."],
+ ["assets/3d908a0020ff.jpg","Arquitetura está em tudo","Slide de texto em vinho: Arquitetura está em tudo e em todos. E é um privilégio saber que passei pela vida de tanta gente ao longo desses anos. Para o futuro, só aceito o que acontecer."],
+ ["assets/cc971cdf0ab6.jpg","Bem-vindos a 2027","Fechamento do manifesto em vinho, símbolo JP em creme e o texto: Eu sou assim: intenso, emotivo, tímido, criativo e sempre pensando à frente. Bem-vindos ao meu recomeço. Bem-vindos a 2027."]
+];
+var mfViewport=document.getElementById('mfViewport'),
+    mfTrack=document.getElementById('mfTrack'),
+    mfCaption=document.getElementById('mfCaption'),
+    mfCounter=document.getElementById('mfCounter'),
+    mfCount=document.getElementById('mfCount'),
+    mfDots=document.getElementById('mfDots'),
+    mfIdx=0;
+MANIFESTO.forEach(function(slide,j){
+  var img=document.createElement('img');
+  img.src=slide[0];
+  img.alt=slide[2];
+  img.width=1080;img.height=1350;
+  img.loading='lazy';
+  img.decoding='async';
+  img.draggable=false;
+  mfTrack.appendChild(img);
+  var dot=document.createElement('button');
+  dot.type='button';
+  dot.setAttribute('aria-label','Ir para o slide '+(j+1)+' de '+MANIFESTO.length+': '+slide[1]);
+  dot.addEventListener('click',function(){mfGo(j)});
+  mfDots.appendChild(dot);
+});
+function mfGo(j,preload){
+  mfIdx=(j+MANIFESTO.length)%MANIFESTO.length;
+  mfTrack.style.transform='translateX(-'+(mfIdx*100)+'%)';
+  mfCaption.textContent=MANIFESTO[mfIdx][1];
+  mfCounter.textContent='Slide '+pad(mfIdx+1)+' de '+pad(MANIFESTO.length);
+  mfCount.textContent=pad(mfIdx+1)+' / '+pad(MANIFESTO.length);
+  mfDots.querySelectorAll('button').forEach(function(dot,k){dot.setAttribute('aria-current',k===mfIdx?'true':'false')});
+  if(preload!==false){var next=mfTrack.children[(mfIdx+1)%MANIFESTO.length];
+  if(next&&next.loading==='lazy')next.loading='eager';}
+}
+document.getElementById('mfPrev').addEventListener('click',function(){mfGo(mfIdx-1)});
+document.getElementById('mfNext').addEventListener('click',function(){mfGo(mfIdx+1)});
+mfViewport.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'){e.preventDefault();mfGo(mfIdx-1)}
+  if(e.key==='ArrowRight'){e.preventDefault();mfGo(mfIdx+1)}
+});
+/* deslize: arrastar com o dedo ou o mouse, seguindo o movimento e encaixando ao soltar */
+var mfDragX=null,mfDragDX=0;
+mfViewport.addEventListener('pointerdown',function(e){
+  if(e.target.closest('.mf-arrow'))return;
+  mfDragX=e.clientX;mfDragDX=0;
+  mfTrack.style.transition='none';
+  mfViewport.setPointerCapture(e.pointerId);
+});
+mfViewport.addEventListener('pointermove',function(e){
+  if(mfDragX===null)return;
+  mfDragDX=e.clientX-mfDragX;
+  var w=mfViewport.clientWidth||1;
+  mfTrack.style.transform='translateX(calc(-'+(mfIdx*100)+'% + '+mfDragDX+'px))';
+});
+function mfDragEnd(){
+  if(mfDragX===null)return;
+  var dx=mfDragDX;mfDragX=null;mfDragDX=0;
+  mfTrack.style.transition='';
+  if(Math.abs(dx)>42)mfGo(mfIdx+(dx<0?1:-1));else mfGo(mfIdx);
+}
+mfViewport.addEventListener('pointerup',mfDragEnd);
+mfViewport.addEventListener('pointercancel',mfDragEnd);
+mfGo(0,false);
+
+/* menu */
+var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',function(){
+  var open=menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded',open);burger.textContent=open?'✕':'☰';
+});
+menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');burger.textContent='☰';burger.setAttribute('aria-expanded','false')})});
+/* copy helpers */
+function copyText(text,feedbackEl,okMsg){
+  function done(){feedbackEl.textContent=okMsg}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}
+  else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done()}catch(e){feedbackEl.textContent=text}
+    document.body.removeChild(ta);
+  }
+}
+document.getElementById('copyHandle').addEventListener('click',function(){
+  copyText('@josepinhal.arq',document.getElementById('handleFeedback'),'Copiado! É só colar no Instagram.');
+});
+function briefText(form){
+  var f=new FormData(form);
+  var nome=(f.get('nome')||'').toString().trim();
+  var lines=['Olá, José! '+(nome?'Sou '+nome+'. ':'')+'Vi seu site e quero solicitar um orçamento.','Tipo: '+f.get('tipo')];
+  var cidade=(f.get('cidade')||'').toString().trim(); if(cidade)lines.push('Cidade/bairro: '+cidade);
+  var msg=(f.get('msg')||'').toString().trim(); if(msg)lines.push(msg);
+  return lines.join('\n');
+}
+document.getElementById('brief').addEventListener('submit',function(e){
+  e.preventDefault();
+  var url='https://wa.me/5534991968689?text='+encodeURIComponent(briefText(e.target));
+  document.getElementById('formFeedback').textContent='Abrindo o WhatsApp com a sua mensagem pronta…';
+  window.open(url,'_blank','noopener');
+});
+document.getElementById('copyBrief').addEventListener('click',function(){
+  copyText(briefText(document.getElementById('brief')),document.getElementById('formFeedback'),'Mensagem copiada! Cole onde quiser.');
+});
+/* logo: ciclo automático pelas 5 tonalidades, sincronizado no topo e no rodapé (símbolo e texto juntos) */
+var TONES=[
+  {name:'Bordô',fg:'#6d0f24',hold:3600},
+  {name:'Preto',fg:'#171310',hold:2700},
+  {name:'Laranja',fg:'#d9530d',hold:2700},
+  {name:'Verde-musgo',fg:'#445c2a',hold:2700},
+  {name:'Azul-escuro',fg:'#1e2c6e',hold:2700}
+];
+var logoCycles=document.querySelectorAll('[data-logo-cycle]');
+var footBrand=document.querySelector('.foot-brand');
+var toneIndex=0,logoTimer=null,underTimer=null;
+var reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setTone(i){
+  var prev=toneIndex;
+  toneIndex=i;
+  if(footBrand)footBrand.style.color=TONES[i].fg;
+  logoCycles.forEach(function(cycle){
+    var imgs=cycle.querySelectorAll('img');
+    imgs.forEach(function(img,j){
+      img.classList.toggle('under',j===prev&&j!==i);
+      img.classList.toggle('on',j===i);
+    });
+  });
+  clearTimeout(underTimer);
+  underTimer=setTimeout(function(){
+    logoCycles.forEach(function(cycle){
+      cycle.querySelectorAll('img.under').forEach(function(img){img.classList.remove('under')});
+    });
+  },950);
+}
+function scheduleLogo(delay){
+  if(reducedMotion)return;
+  clearTimeout(logoTimer);
+  logoTimer=setTimeout(function(){
+    if(document.hidden){scheduleLogo(1200);return}
+    var nextImg=logoCycles[0]?logoCycles[0].querySelectorAll('img')[(toneIndex+1)%TONES.length]:null;
+    if(nextImg&&!(nextImg.complete&&nextImg.naturalWidth>0)){scheduleLogo(600);return}
+    setTone((toneIndex+1)%TONES.length);
+    scheduleLogo(TONES[toneIndex].hold);
+  },delay);
+}
+function loadLogoTones(){
+  document.querySelectorAll('[data-logo-cycle] img[data-src]').forEach(function(img){
+    img.src=img.getAttribute('data-src');img.removeAttribute('data-src');
+  });
+}
+if(document.readyState==='complete')setTimeout(loadLogoTones,800);
+else window.addEventListener('load',function(){setTimeout(loadLogoTones,800)});
+scheduleLogo(TONES[0].hold);
+/* reveal */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(entries){
+  entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+},{threshold:.12}):null;
+document.querySelectorAll('.reveal').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')});
+</script>
+</body>
+</html>
